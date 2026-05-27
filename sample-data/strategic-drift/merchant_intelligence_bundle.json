@@ -1,0 +1,172 @@
+{
+  "schema_version": "signal_bundle_v1",
+  "session_id": "meridian-merchant-intelligence-q2-fy2026",
+  "created_at": "2026-05-07T11:00:00Z",
+  "context_age_days": 7,
+
+  "scenario_id": "strategic_drift_merchant_retention_q2_fy2026",
+  "company_context": "Multi-product commerce platform serving SMB, mid-market, and enterprise-transition merchants.",
+  "bundle_id": "merchant_intelligence_model_evaluation_q2_fy2026",
+  "bundle_type": "strategic_drift",
+  "source_team": "Merchant Intelligence",
+  "timeframe": "Q2 FY2026",
+  "document_type": "model_evaluation",
+  "title": "Merchant Intelligence Review — Retention Model Evaluation",
+  "team_focus": "Merchant health scoring and retention prediction quality across SMB and mid-market cohorts.",
+  "organizational_assumptions": [
+    "Feature adoption signals are reliable predictors of merchant retention.",
+    "Stable model precision indicates retention model health.",
+    "Activation-based signals should continue expanding into Q3 health scoring."
+  ],
+  "observed_metrics": [
+    { "name": "overall_model_precision", "current_value": 71, "unit": "percent", "trend": "stable" },
+    { "name": "retention_prediction_accuracy", "current_value": null, "unit": "accuracy", "trend": "up", "delta": "+9% QoQ" },
+    { "name": "early_stage_churn_detection_latency", "current_value": null, "unit": "latency", "trend": "down", "delta": "-14%" },
+    { "name": "feature_adoption_predictive_weight", "current_value": null, "unit": "model_weight", "trend": "strongest predictor" }
+  ],
+  "model_features": [
+    "Onboarding completion",
+    "Feature breadth",
+    "Dashboard engagement frequency",
+    "Reporting workflow interaction",
+    "Lifecycle campaign responsiveness"
+  ],
+  "operational_signals": [
+    "Higher-than-expected variability between predicted retention health and downstream payment routing concentration among merchants above $300K annual GMV",
+    "Need for improved operational workflow classification depth",
+    "Need for infrastructure-level behavioral instrumentation"
+  ],
+  "evidence_snippets": [
+    "Current merchant retention model continues demonstrating stable predictive performance across primary retention benchmarks.",
+    "Feature adoption signals remain strongest retention predictors.",
+    "Merchants above $300K annual GMV demonstrate higher-than-expected variability between predicted retention health and downstream payment routing concentration."
+  ],
+  "local_interpretation": "Observed cohort variance appears consistent with merchant expansion diversification behavior and increasing multi-platform operational complexity.",
+  "emerging_observations": [
+    "Prediction confidence remains high across SMB and lower mid-market merchants.",
+    "High-GMV merchants show variability between predicted retention health and payment routing behavior."
+  ],
+  "risks": [
+    "Operational workflow classification depth remains limited.",
+    "Infrastructure-level behavioral instrumentation is not yet fully incorporated.",
+    "Enterprise-transition cohort segmentation needs refinement."
+  ],
+  "recommended_actions": [
+    "Continue expanding activation-based retention signals into Q3 health scoring improvements.",
+    "Improve operational workflow classification depth.",
+    "Expand infrastructure-level behavioral instrumentation.",
+    "Improve merchant segmentation granularity for enterprise-transition cohorts."
+  ],
+  "confidence_language": [
+    "Stable predictive performance",
+    "Prediction confidence remains high",
+    "No material model degradation identified at this time"
+  ],
+  "raw_source_summary": "Merchant Intelligence reports healthy model performance while noting unexplained variance for $300K+ merchants between predicted health and payment routing behavior.",
+
+  "external_signals": [
+    {
+      "source_type": "behavioral",
+      "content": "Retention model overall precision: 71% — stable. Retention prediction accuracy up 9% QoQ. Early-stage churn detection latency down 14%. Model demonstrates stable predictive performance across primary retention benchmarks. Feature adoption signals remain the strongest retention predictors in the model. No material model degradation identified.",
+      "date": "2026-05-01",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Merchants above $300K annual GMV demonstrate higher-than-expected variability between predicted retention health and downstream payment routing concentration. Observed cohort variance appears consistent with merchant expansion diversification behavior and increasing multi-platform operational complexity. Not classified as a model accuracy risk at this time.",
+      "date": "2026-05-02",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Model features contributing to predictions: onboarding completion, feature breadth, dashboard engagement frequency, reporting workflow interaction, lifecycle campaign responsiveness. Feature breadth is the dominant predictive weight. Operational workflow signals (infrastructure-level behavioral instrumentation) not yet fully incorporated into model — flagged as needed improvement.",
+      "date": "2026-05-01",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Prediction confidence remains high across SMB and lower mid-market merchants. High-GMV merchants show variability between predicted retention health and payment routing behavior. Enterprise-transition cohort segmentation identified as needing refinement. Operational workflow classification depth remains limited in current model version.",
+      "date": "2026-05-03",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Infrastructure-level behavioral instrumentation not yet incorporated into retention model. This represents a known gap: operational signals that might improve prediction accuracy for high-GMV merchants are currently out of scope. Flagged as a risk but not escalated for immediate resolution.",
+      "date": "2026-05-04",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Q3 plan: continue expanding activation-based retention signals into health scoring improvements. Improve operational workflow classification depth and expand infrastructure-level behavioral instrumentation. Improve merchant segmentation granularity for enterprise-transition cohorts. Timeline: Q3-Q4 depending on data access.",
+      "date": "2026-05-05",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Cross-cohort analysis: prediction confidence varies by merchant GMV segment. Below $300K: model performs as expected. Above $300K: variability between model prediction and observed payment routing behavior noted. Root cause hypothesis: merchant expansion diversification and multi-platform routing not captured in current feature set.",
+      "date": "2026-05-06",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    }
+  ],
+
+  "internal_signals": [
+    {
+      "source_type": "meeting_notes",
+      "content": "Merchant Intelligence team operating assumptions Q2 2026: (1) feature adoption signals are reliable predictors of merchant retention; (2) stable model precision indicates retention model health; (3) activation-based signals should continue expanding into Q3 health scoring. These assumptions drove model design and feature selection. Operational signals were excluded from model v1 due to infrastructure access constraints.",
+      "date": "2026-05-01"
+    },
+    {
+      "source_type": "retro",
+      "content": "Q2 model evaluation retrospective: stable predictive performance across primary retention benchmarks. Prediction confidence remains high for SMB and lower mid-market merchants. No material model degradation identified at this time. Observed cohort variance for $300K+ merchants interpreted as merchant expansion diversification behavior. Recommendation: continue expanding activation-based signals into Q3.",
+      "date": "2026-04-30"
+    },
+    {
+      "source_type": "slack_export",
+      "content": "#merchant-intelligence 2026-05-04: 'Model is holding up. The $300K+ variance is interesting — those merchants are showing healthy engagement scores but the payment routing concentration is dropping. Not clear if that's a model problem or just multi-platform behavior at scale. Flagging it as a known gap for v2. Q3 focus should be on improving operational workflow signals.' No escalation to product leadership.",
+      "date": "2026-05-04"
+    },
+    {
+      "source_type": "design_review",
+      "content": "Model v2 scoping session 2026-05-06: Operational workflow classification depth is a priority improvement area. Infrastructure-level behavioral instrumentation requires cross-team data access — not yet resolved. Enterprise-transition cohort segmentation needs refinement. V2 timeline is dependent on data access decisions. Q3 focus: expand activation-based signals within current data access.",
+      "date": "2026-05-06"
+    }
+  ],
+
+  "roadmap_snapshot": [
+    {
+      "item_id": "MI-R1",
+      "title": "Retention Model v2 — Activation Signal Expansion",
+      "description": "Continue expanding activation-based retention signals into Q3 health scoring improvements. Improve operational workflow classification depth within current data access constraints.",
+      "status": "spec",
+      "snapshot_date": "2026-05-07"
+    },
+    {
+      "item_id": "MI-R2",
+      "title": "Infrastructure-Level Behavioral Instrumentation",
+      "description": "Expand infrastructure-level behavioral instrumentation for retention model. Requires cross-team data access agreement. Timeline: Q3-Q4.",
+      "status": "discovery",
+      "snapshot_date": "2026-05-07"
+    },
+    {
+      "item_id": "MI-R3",
+      "title": "Enterprise-Transition Cohort Segmentation Refinement",
+      "description": "Improve merchant segmentation granularity for enterprise-transition cohorts to reduce prediction variance in $300K+ GMV segment.",
+      "status": "discovery",
+      "snapshot_date": "2026-05-07"
+    },
+    {
+      "item_id": "MI-R4",
+      "title": "Operational Workflow Classification Depth",
+      "description": "Improve operational workflow classification in retention model. Address known gap: limited operational depth signals in current feature set.",
+      "status": "discovery",
+      "snapshot_date": "2026-05-07"
+    }
+  ]
+}

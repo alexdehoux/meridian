@@ -1,0 +1,47 @@
+{
+  "schema_version": "discovery_brief_v2",
+  "prompt_version": "discovery_loop_v1.2",
+  "session_id": "null-case-growth-q2-2026",
+  "generated_at": "2026-05-21T00:00:00+00:00",
+  "operating_mode": "existing_product",
+  "prior_context_applied": [],
+  "stale_context_warning": false,
+  "confidence_level": "high",
+  "confidence_rationale": "Activation and conversion signals fully consistent. No internal contradictions. Team interpretation aligns with observed data.",
+  "signal_counts": { "external": 5, "internal": 3, "attitudinal": 1, "behavioral": 7 },
+  "pain_themes": [
+    {
+      "theme": "Trial-to-paid conversion is improving steadily across all acquisition channels",
+      "frequency": "high",
+      "evidence": [
+        "Trial-to-paid conversion rate increased from 22% to 31% over the past two quarters.",
+        "Improvement consistent across direct, referral, and partner channels. No channel is dragging the aggregate."
+      ],
+      "confidence_score": 0.94,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    },
+    {
+      "theme": "Onboarding completion rate improvements are directly correlated with conversion gains — no confounding signals",
+      "frequency": "medium",
+      "evidence": [
+        "Onboarding completion rate up from 58% to 74%. Pearson correlation with trial-to-paid conversion: r = 0.81.",
+        "Time-to-first-value reduced from 3.2 days to 1.8 days. Attributed to onboarding flow redesign."
+      ],
+      "confidence_score": 0.91,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    }
+  ],
+  "roadmap_gaps": [
+    {
+      "description": "Partner channel onboarding experience not yet differentiated from direct — planned for Q3.",
+      "status": "discovery",
+      "priority": "medium"
+    }
+  ],
+  "contradictions": [],
+  "assumptions": [],
+  "fast_follows": [],
+  "reconsider": []
+}

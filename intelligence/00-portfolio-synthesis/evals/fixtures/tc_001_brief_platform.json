@@ -1,0 +1,47 @@
+{
+  "schema_version": "discovery_brief_v2",
+  "prompt_version": "discovery_loop_v1.2",
+  "session_id": "null-case-platform-q2-2026",
+  "generated_at": "2026-05-21T00:00:00+00:00",
+  "operating_mode": "existing_product",
+  "prior_context_applied": [],
+  "stale_context_warning": false,
+  "confidence_level": "high",
+  "confidence_rationale": "Infrastructure signals are stable and internally coherent. No evidence of degradation or unresolved risk.",
+  "signal_counts": { "external": 4, "internal": 4, "attitudinal": 0, "behavioral": 8 },
+  "pain_themes": [
+    {
+      "theme": "Platform reliability has improved across all SLAs following the Q1 infrastructure consolidation",
+      "frequency": "high",
+      "evidence": [
+        "Uptime improved from 99.1% to 99.87% QoQ. P95 API latency reduced from 480ms to 210ms.",
+        "No incidents above P2 severity in the past 8 weeks."
+      ],
+      "confidence_score": 0.96,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    },
+    {
+      "theme": "Deployment frequency and rollback rate both improved — indicating higher engineering throughput with lower risk",
+      "frequency": "medium",
+      "evidence": [
+        "Deployment frequency up 2.3x QoQ. Rollback rate declined from 11% to 3%.",
+        "Mean time to recovery improved from 47 minutes to 12 minutes."
+      ],
+      "confidence_score": 0.93,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    }
+  ],
+  "roadmap_gaps": [
+    {
+      "description": "Observability tooling for partner API traffic not yet instrumented — low priority for H2.",
+      "status": "discovery",
+      "priority": "low"
+    }
+  ],
+  "contradictions": [],
+  "assumptions": [],
+  "fast_follows": [],
+  "reconsider": []
+}

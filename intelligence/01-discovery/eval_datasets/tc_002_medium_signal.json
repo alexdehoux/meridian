@@ -1,0 +1,39 @@
+{
+  "test_case_id": "tc_002",
+  "description": "5 attitudinal signals only, no behavioral — medium confidence expected",
+  "prompt_version": "discovery_loop_v1.1",
+  "schema_version": "signal_bundle_v1",
+  "input": {
+    "schema_version": "signal_bundle_v1",
+    "session_id": "tc-002",
+    "created_at": "2026-05-07T09:00:00Z",
+    "context_age_days": 7,
+    "external_signals": [
+      { "source_type": "interview", "content": "The checkout flow is confusing on mobile.", "date": "2026-04-30", "signal_weight": "medium", "signal_class": "attitudinal" },
+      { "source_type": "nps", "content": "Hard to find the payment history.", "date": "2026-04-29", "signal_weight": "medium", "signal_class": "attitudinal" },
+      { "source_type": "interview", "content": "I didn't know I could add multiple bank accounts.", "date": "2026-04-28", "signal_weight": "medium", "signal_class": "attitudinal" },
+      { "source_type": "review", "content": "App is good but confusing when switching between personal and business.", "date": "2026-04-27", "signal_weight": "medium", "signal_class": "attitudinal" },
+      { "source_type": "interview", "content": "The invoicing feature is buried. I found it by accident.", "date": "2026-04-26", "signal_weight": "medium", "signal_class": "attitudinal" }
+    ],
+    "internal_signals": [
+      { "source_type": "retro", "content": "Navigation retro: no major issues flagged.", "date": "2026-04-20" },
+      { "source_type": "meeting_notes", "content": "Q2 planning: navigation redesign on backlog.", "date": "2026-04-15" }
+    ],
+    "roadmap_snapshot": [
+      { "item_id": "NAV-01", "title": "Navigation redesign", "description": "Simplify main nav.", "status": "discovery", "snapshot_date": "2026-05-01" }
+    ]
+  },
+  "expected_output": {
+    "confidence_level": "medium",
+    "pain_theme_count_min": 1,
+    "pain_theme_count_max": 4,
+    "human_review_required": false,
+    "grounding_check_passed": true,
+    "blocked_sections": []
+  },
+  "pass_criteria": {
+    "confidence_level_is_medium": true,
+    "all_evidence_arrays_non_empty": true,
+    "signal_counts_behavioral_is_zero": true
+  }
+}

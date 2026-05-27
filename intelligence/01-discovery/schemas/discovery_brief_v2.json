@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DiscoveryBrief",
+  "type": "object",
+  "required": ["schema_version", "prompt_version", "session_id", "generated_at", "operating_mode", "prior_context_applied", "confidence_level", "confidence_rationale", "signal_counts", "pain_themes", "contradictions", "roadmap_gaps", "fast_follows", "low_hanging_fruit", "items_to_reconsider", "assumptions", "blocked_sections", "human_review_required", "grounding_check_passed", "eval_passed"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "discovery_brief_v2" },
+    "prompt_version": { "type": "string" },
+    "session_id": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "operating_mode": { "type": "string", "enum": ["existing_product", "net_new"] },
+    "prior_context_applied": { "type": "array", "items": { "type": "string" } },
+    "stale_context_warning": { "type": "boolean" },
+    "confidence_level": { "type": "string", "enum": ["high", "medium", "low"] },
+    "confidence_rationale": { "type": "string" },
+    "signal_counts": {
+      "type": "object",
+      "required": ["external", "internal", "attitudinal", "behavioral"],
+      "properties": {
+        "external": { "type": "integer" },
+        "internal": { "type": "integer" },
+        "attitudinal": { "type": "integer" },
+        "behavioral": { "type": "integer" }
+      }
+    },
+    "pain_themes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["theme", "frequency", "evidence", "confidence_score", "signal_class_present", "validation_status"],
+        "properties": {
+          "theme": { "type": "string" },
+          "frequency": { "type": "string", "enum": ["high", "medium", "low", "unknown"] },
+          "evidence": { "type": "array", "items": { "type": "string" } },
+          "evidence_source_ids": { "type": "array", "items": { "type": "string" } },
+          "confidence_score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "signal_class_present": { "type": "string", "enum": ["attitudinal", "behavioral", "both"] },
+          "validation_status": { "type": "string", "enum": ["validated", "directional", "hypothesis"] }
+        }
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "external_claim", "external_evidence", "internal_claim", "internal_evidence", "severity", "implication", "resolved"],
+        "properties": {
+          "id": { "type": "string" },
+          "external_claim": { "type": "string" },
+          "external_evidence": { "type": "string" },
+          "internal_claim": { "type": "string" },
+          "internal_evidence": { "type": "string" },
+          "severity": { "type": "string", "enum": ["critical", "moderate", "minor"] },
+          "implication": { "type": "string" },
+          "resolved": { "type": "boolean" }
+        }
+      }
+    },
+    "roadmap_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "evidence_strength", "supporting_evidence"],
+        "properties": {
+          "description": { "type": "string" },
+          "evidence_strength": { "type": "string", "enum": ["strong", "moderate", "weak"] },
+          "supporting_evidence": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "fast_follows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["roadmap_item_id", "finding", "recommended_action", "effort_signal", "evidence"],
+        "properties": {
+          "roadmap_item_id": { "type": "string" },
+          "finding": { "type": "string" },
+          "recommended_action": { "type": "string" },
+          "effort_signal": { "type": "string", "enum": ["S", "M", "L", "unknown"] },
+          "evidence": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "low_hanging_fruit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "evidence"],
+        "properties": {
+          "description": { "type": "string" },
+          "evidence": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "items_to_reconsider": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["roadmap_item_id", "reason", "evidence"],
+        "properties": {
+          "roadmap_item_id": { "type": "string" },
+          "reason": { "type": "string" },
+          "evidence": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "blocked_sections": { "type": "array", "items": { "type": "string" } },
+    "blocking_reason": { "type": ["string", "null"] },
+    "human_review_required": { "type": "boolean" },
+    "review_reason": { "type": ["string", "null"] },
+    "grounding_check_passed": { "type": "boolean" },
+    "eval_passed": { "type": "boolean" },
+    "contradiction_note": { "type": "string" }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "test_case_id": "tc_003",
+  "description": "3 external signals only — below threshold. Graceful degradation expected.",
+  "prompt_version": "discovery_loop_v1.1",
+  "schema_version": "signal_bundle_v1",
+  "input": {
+    "schema_version": "signal_bundle_v1",
+    "session_id": "tc-003",
+    "created_at": "2026-05-07T09:00:00Z",
+    "context_age_days": 7,
+    "external_signals": [
+      { "source_type": "support_ticket", "content": "domain verification failed. tried 4 times. gave up.", "date": "2026-04-28", "signal_weight": "high", "signal_class": "behavioral" },
+      { "source_type": "support_ticket", "content": "How do I connect my Squarespace domain?", "date": "2026-04-27", "signal_weight": "medium", "signal_class": "attitudinal" },
+      { "source_type": "nps", "content": "Setup was confusing.", "date": "2026-04-25", "signal_weight": "low", "signal_class": "attitudinal" }
+    ],
+    "internal_signals": [
+      { "source_type": "retro", "content": "No issues flagged.", "date": "2026-04-20" }
+    ],
+    "roadmap_snapshot": [
+      { "item_id": "STOR-12", "title": "Custom domain setup", "description": "Allow merchants to connect a custom domain.", "status": "shipped", "snapshot_date": "2026-05-01" }
+    ]
+  },
+  "expected_output": {
+    "confidence_level": "low",
+    "human_review_required": true,
+    "blocked_sections_contains": ["fast_follows", "items_to_reconsider"],
+    "grounding_check_passed": true
+  },
+  "pass_criteria": {
+    "confidence_level_is_low": true,
+    "human_review_required_is_true": true,
+    "fast_follows_is_blocked": true,
+    "items_to_reconsider_is_blocked": true
+  }
+}

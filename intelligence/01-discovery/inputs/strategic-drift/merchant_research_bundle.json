@@ -1,0 +1,154 @@
+{
+  "schema_version": "signal_bundle_v1",
+  "session_id": "meridian-merchant-research-q2-fy2026",
+  "created_at": "2026-05-07T14:00:00Z",
+  "context_age_days": 7,
+
+  "scenario_id": "strategic_drift_merchant_retention_q2_fy2026",
+  "company_context": "Multi-product commerce platform serving SMB, mid-market, and enterprise-transition merchants.",
+  "bundle_id": "merchant_research_synthesis_q2_fy2026",
+  "bundle_type": "strategic_drift",
+  "source_team": "Merchant Research",
+  "timeframe": "Q2 FY2026",
+  "document_type": "research_synthesis",
+  "title": "Merchant Research Synthesis",
+  "research_scope": "Behavioral interviews conducted across expanding mid-market merchants within the $300K–$1M annual GMV cohort.",
+  "organizational_assumptions": [
+    "Feature engagement may reflect either retention intent or platform evaluation behavior.",
+    "Operational consistency and workflow continuity may influence platform expansion decisions.",
+    "High-growth merchants entering enterprise-scale workflows may require deeper operational dependency analysis."
+  ],
+  "observed_metrics": [],
+  "operational_signals": [
+    "Reconciliation workflow setup",
+    "Reporting reliability",
+    "Accounting export consistency",
+    "Integration stability",
+    "Operational automation continuity",
+    "Multi-platform payment routing",
+    "Parallel workflow experimentation",
+    "Increased platform diversification during growth transitions"
+  ],
+  "evidence_snippets": [
+    "Merchants consistently described operational consistency and workflow continuity as important factors during platform expansion decisions.",
+    "Merchants expanding into multi-platform operations frequently described feature exploration and onboarding experimentation as part of broader operational evaluation behavior.",
+    "We tested multiple platforms heavily during expansion, but migrating reconciliation and reporting operations fully would have been operationally disruptive.",
+    "Several merchants demonstrating high feature engagement simultaneously reported increasing operational complexity, multi-platform payment routing, parallel workflow experimentation, and increased platform diversification during growth transitions."
+  ],
+  "local_interpretation": "Feature engagement appears strongly correlated with platform evaluation and operational exploration behavior during merchant growth phases.",
+  "emerging_observations": [
+    "High feature engagement may indicate platform evaluation, not only retention intent.",
+    "Operational dependency appears tied to reconciliation, reporting, accounting exports, integrations, and automation continuity.",
+    "Migration friction appears strongest when reconciliation and reporting operations are deeply embedded."
+  ],
+  "open_questions": [
+    "Does engagement breadth indicate long-term retention intent or operational evaluation behavior?",
+    "Which operational workflows create the strongest long-term platform dependency?",
+    "Are current merchant health models adequately weighting operational infrastructure depth?"
+  ],
+  "risks": [
+    "Current merchant health models may underweight operational infrastructure depth.",
+    "Feature engagement may be overinterpreted as retention intent."
+  ],
+  "recommended_actions": [
+    "Expand investigation into operational dependency patterns among high-growth merchants entering enterprise-scale workflows."
+  ],
+  "confidence_language": [
+    "Open questions",
+    "Appears correlated",
+    "Expand investigation"
+  ],
+  "raw_source_summary": "Research surfaces qualitative ambiguity: high engagement may reflect evaluation behavior, while operational workflow continuity appears central to dependency.",
+
+  "external_signals": [
+    {
+      "source_type": "interview",
+      "content": "Merchant interview, $300K–$1M GMV cohort: 'Merchants consistently described operational consistency and workflow continuity as important factors during platform expansion decisions.' Feature exploration and onboarding experimentation described as part of broader operational evaluation behavior — not exclusively as retention intent.",
+      "date": "2026-04-15",
+      "signal_weight": "high",
+      "signal_class": "attitudinal"
+    },
+    {
+      "source_type": "interview",
+      "content": "Merchant interview verbatim: 'We tested multiple platforms heavily during expansion, but migrating reconciliation and reporting operations fully would have been operationally disruptive.' Reconciliation workflow setup, reporting reliability, and accounting export consistency described as the primary sources of switching friction — not product preference.",
+      "date": "2026-04-18",
+      "signal_weight": "high",
+      "signal_class": "attitudinal"
+    },
+    {
+      "source_type": "interview",
+      "content": "Behavioral interviews with high-feature-engagement merchants: several merchants demonstrating high feature engagement simultaneously reported increasing operational complexity, multi-platform payment routing, parallel workflow experimentation, and increased platform diversification during growth transitions. High engagement and platform diversification observed as co-occurring patterns, not opposing ones.",
+      "date": "2026-04-22",
+      "signal_weight": "high",
+      "signal_class": "attitudinal"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Operational signals observed across $300K–$1M GMV interview cohort: reconciliation workflow setup, reporting reliability, accounting export consistency, integration stability, and operational automation continuity were the behaviors merchants described as central to their platform usage. Multi-platform payment routing and parallel workflow experimentation also observed as concurrent behaviors.",
+      "date": "2026-04-25",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Research finding: migration friction appears strongest when reconciliation and reporting operations are deeply embedded. Operational dependency appears tied to reconciliation, reporting, accounting exports, integrations, and automation continuity — not to feature breadth or activation scores.",
+      "date": "2026-04-28",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "interview",
+      "content": "Emerging research observation: high feature engagement may indicate platform evaluation, not only retention intent. Merchants expanding into multi-platform operations described feature exploration as part of broader evaluation behavior during growth transitions. Open question: does engagement breadth indicate long-term retention intent or operational evaluation behavior?",
+      "date": "2026-05-01",
+      "signal_weight": "high",
+      "signal_class": "attitudinal"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Research risk flagged: current merchant health models may underweight operational infrastructure depth. Feature engagement may be overinterpreted as retention intent. Recommendation: expand investigation into operational dependency patterns among high-growth merchants entering enterprise-scale workflows.",
+      "date": "2026-05-05",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    }
+  ],
+
+  "internal_signals": [
+    {
+      "source_type": "meeting_notes",
+      "content": "Merchant Research team operating assumptions Q2 2026: (1) feature engagement may reflect either retention intent or platform evaluation behavior — ambiguous signal; (2) operational consistency and workflow continuity may influence platform expansion decisions; (3) high-growth merchants entering enterprise-scale workflows may require deeper operational dependency analysis. Open questions remain unresolved: does engagement breadth indicate retention intent or evaluation behavior? Which operational workflows create the strongest platform dependency?",
+      "date": "2026-04-10"
+    },
+    {
+      "source_type": "retro",
+      "content": "Q2 research synthesis retrospective: feature engagement appears strongly correlated with platform evaluation and operational exploration behavior during merchant growth phases — not necessarily retention. Confidence language used in findings: 'open questions,' 'appears correlated,' 'expand investigation.' Research team is uncertain whether current health models are adequately weighting operational infrastructure depth.",
+      "date": "2026-04-30"
+    },
+    {
+      "source_type": "slack_export",
+      "content": "#merchant-research 2026-05-06: 'The interviews are pointing to something we need to escalate. High engagement isn't the same as high retention intent — these merchants are exploring the platform while also routing volume elsewhere. The health models don't capture this. We should flag this to the Intelligence and Mid-Market teams. Are current health models weighting operational infrastructure depth? That seems like the missing signal.' Flagged but not yet escalated.",
+      "date": "2026-05-06"
+    },
+    {
+      "source_type": "meeting_notes",
+      "content": "Research synthesis readout preparation 2026-05-07: Recommendation confirmed for expanded investigation into operational dependency patterns among high-growth merchants entering enterprise-scale workflows. Risk documented: feature engagement may be overinterpreted as retention intent by current models. Readout to product leadership not yet scheduled — research team determining appropriate forum.",
+      "date": "2026-05-07"
+    }
+  ],
+
+  "roadmap_snapshot": [
+    {
+      "item_id": "MR-R1",
+      "title": "Operational Dependency Investigation — High-Growth Merchants",
+      "description": "Expand investigation into operational dependency patterns among high-growth merchants entering enterprise-scale workflows. Assess whether current health models adequately weight operational infrastructure depth.",
+      "status": "discovery",
+      "snapshot_date": "2026-05-07"
+    },
+    {
+      "item_id": "MR-R2",
+      "title": "Feature Engagement vs. Retention Intent Research",
+      "description": "Determine whether engagement breadth indicates long-term retention intent or operational evaluation behavior during growth transitions. Input for health model accuracy review.",
+      "status": "discovery",
+      "snapshot_date": "2026-05-07"
+    }
+  ]
+}

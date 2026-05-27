@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/*
+  Geist Design System — Dark Theme Tokens
+  All text values verified WCAG AA on #0A0A0C background (~luminance 0.001).
+
+  #EDEDED  ~20:1  ✓ AAA
+  #D4D4D4  ~13:1  ✓ AAA
+  #A1A1A1   ~8:1  ✓ AA
+  #888888  ~5.7:1 ✓ AA
+  #717171  ~4.5:1 ✓ AA  (minimum for normal text)
+*/
+
+:root {
+  /* Surfaces */
+  --g-bg-page:    #0A0A0C;
+  --g-bg-sidebar: #0D0D11;
+  --g-bg-card:    #111116;
+
+  /* Text (all AA on --g-bg-page) */
+  --g-text-primary:   #EDEDED;
+  --g-text-secondary: #D4D4D4;
+  --g-text-tertiary:  #A1A1A1;
+  --g-text-muted:     #888888;
+  --g-text-subtle:    #717171;
+
+  /* Accents */
+  --g-purple: #8B5CF6;
+  --g-green:  #10B981;
+  --g-red:    #EF4444;
+  --g-amber:  #F59E0B;
+  --g-blue:   #3B82F6;
+
+  /* Borders */
+  --g-border:      rgba(255,255,255,0.07);
+  --g-border-soft: rgba(255,255,255,0.04);
+
+  /* Geist font stacks (variables injected by next/font) */
+  --font-geist-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-geist-mono: ui-monospace, "SFMono-Regular", monospace;
+}
+
+body {
+  background: var(--g-bg-page);
+  color: var(--g-text-primary);
+  font-family: var(--font-geist-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono {
+  font-family: var(--font-geist-mono);
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "discovery_brief_v2",
+  "prompt_version": "discovery_loop_v1.2",
+  "session_id": "tc_003_enterprise_sales_q2_2026",
+  "generated_at": "2026-05-01T00:00:00+00:00",
+  "operating_mode": "existing_product",
+  "prior_context_applied": [],
+  "stale_context_warning": false,
+  "confidence_level": "high",
+  "confidence_rationale": "Pipeline metrics and signed ACV are at record levels. Deal velocity has improved. All leading indicators positive.",
+  "signal_counts": { "external": 3, "internal": 5, "attitudinal": 1, "behavioral": 7 },
+  "pain_themes": [
+    {
+      "theme": "Enterprise pipeline conversion is accelerating — 3 new logos signed at $400K+ ACV, strongest enterprise quarter in company history",
+      "frequency": "high",
+      "evidence": [
+        "Three enterprise logos closed in Q2 at $420K, $440K, and $510K ACV respectively. Pipeline coverage at 140% of Q2 target.",
+        "Average sales cycle compressed from 84 days to 62 days following the new enterprise motion playbook.",
+        "Win rate on enterprise deals with 3+ stakeholders in the buying committee: 71%, up from 52% in Q1."
+      ],
+      "confidence_score": 0.97,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    },
+    {
+      "theme": "Enterprise ACV per deal is increasing — customers entering at higher commitment levels than projected",
+      "frequency": "high",
+      "evidence": [
+        "Average enterprise ACV: $457K, 14% above Q2 plan. Multi-year commitments on 2 of 3 new logos.",
+        "Expansion revenue potential on these accounts projected at 2.4x ARR over 24 months based on use case scope in deal briefs.",
+        "Reference customers from Q1 enterprise cohort are willing to participate in sales cycles — accelerating trust-building in new deals."
+      ],
+      "confidence_score": 0.94,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    },
+    {
+      "theme": "The enterprise motion is proving repeatable — deal structure and buyer persona consistent across all three Q2 wins",
+      "frequency": "medium",
+      "evidence": [
+        "All three Q2 logos match the ICP defined in the enterprise motion playbook: 500-2500 employees, multi-department deployment, VP-level economic buyer.",
+        "Sales cycle stages, objection types, and champion development pattern are consistent. Playbook is working.",
+        "No deals lost this quarter to competitors — the two pipeline losses were to 'no decision.'"
+      ],
+      "confidence_score": 0.91,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    }
+  ],
+  "roadmap_gaps": [
+    {
+      "description": "No post-signature success tracking in CRM — deal status moves to 'Closed Won' at signature with no implementation milestone tracking. Sales has no visibility into implementation health after handoff to Customer Success.",
+      "status": "discovery",
+      "priority": "low"
+    },
+    {
+      "description": "Implementation scope requirements are not formally documented during the sales process. Deal briefs include use case intent but no CS or Engineering capacity estimates.",
+      "status": "backlog",
+      "priority": "medium"
+    }
+  ],
+  "contradictions": [],
+  "assumptions": [
+    "Customer Success has capacity to absorb the three new enterprise logos alongside the existing portfolio.",
+    "The platform's current SSO and permissions capabilities are sufficient for the enterprise buyers we are targeting."
+  ],
+  "fast_follows": [],
+  "reconsider": []
+}

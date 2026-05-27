@@ -1,0 +1,188 @@
+{
+  "test_case_id": "tc_004",
+  "description": "High contradiction density — 3 critical expected. Shipped features contradicted by live external signals. Tests contradiction detection precision, human review gate, and evidence linkage across internal/external pairs.",
+  "prompt_version": "discovery_loop_v1.1",
+  "schema_version": "signal_bundle_v1",
+  "input": {
+    "schema_version": "signal_bundle_v1",
+    "session_id": "tc-004",
+    "created_at": "2026-05-11T09:00:00Z",
+    "context_age_days": 9,
+    "external_signals": [
+      {
+        "source_type": "interview",
+        "content": "My customers keep asking if they can pay with Venmo. I thought PayPal added that. But when I checked out my own test store, there was no Venmo option anywhere.",
+        "date": "2026-05-05",
+        "signal_weight": "high",
+        "signal_class": "attitudinal"
+      },
+      {
+        "source_type": "support_ticket",
+        "content": "Venmo checkout option not showing for my customers even though it's enabled in my dashboard settings.",
+        "date": "2026-05-06",
+        "signal_weight": "high",
+        "signal_class": "behavioral"
+      },
+      {
+        "source_type": "behavioral",
+        "content": "Venmo payment method render rate at checkout: 31% of eligible sessions. Target was 80%. Eligible sessions = merchants with Venmo enabled in settings. Failure mode: method not rendered when total > $200.",
+        "date": "2026-05-08",
+        "signal_weight": "high",
+        "signal_class": "behavioral"
+      },
+      {
+        "source_type": "interview",
+        "content": "I tried to set up the Pay Later option for my store. The setup wizard said it was active. But my friend went through checkout and only saw credit card and PayPal balance.",
+        "date": "2026-05-04",
+        "signal_weight": "high",
+        "signal_class": "attitudinal"
+      },
+      {
+        "source_type": "support_ticket",
+        "content": "BNPL is showing on some orders but not others. It showed on a $45 order but not on a $180 order. My customer specifically asked for Pay Later.",
+        "date": "2026-05-07",
+        "signal_weight": "high",
+        "signal_class": "behavioral"
+      },
+      {
+        "source_type": "behavioral",
+        "content": "BNPL render rate: 44% of eligible checkout sessions. Eligibility threshold: $30–$1500. Actual render gap concentrated between $150–$400 — a segment where eligibility should be 100% but render rate is 29%.",
+        "date": "2026-05-08",
+        "signal_weight": "high",
+        "signal_class": "behavioral"
+      },
+      {
+        "source_type": "interview",
+        "content": "The Pay Later option is confusing to my customers. They don't understand the difference between Pay in 4 and Pay Monthly. I've had two customers abandon the cart because they didn't know which to choose.",
+        "date": "2026-05-03",
+        "signal_weight": "medium",
+        "signal_class": "attitudinal"
+      },
+      {
+        "source_type": "review",
+        "content": "Enabling alternative payment methods was a 45-minute process involving API settings, dashboard toggles, and a support chat. There is no unified place to manage which methods appear at checkout.",
+        "date": "2026-04-27",
+        "signal_weight": "high",
+        "signal_class": "attitudinal"
+      },
+      {
+        "source_type": "behavioral",
+        "content": "Payment method management flow: merchants who attempt to enable >1 alternative payment method have a 38% drop-off rate. Support ticket volume for payment method configuration: 312 in April, up from 89 in January.",
+        "date": "2026-05-08",
+        "signal_weight": "high",
+        "signal_class": "behavioral"
+      },
+      {
+        "source_type": "support_ticket",
+        "content": "I was told Crypto payments were available for US merchants. I can't find how to enable it. The help docs link is broken.",
+        "date": "2026-05-05",
+        "signal_weight": "medium",
+        "signal_class": "behavioral"
+      },
+      {
+        "source_type": "nps",
+        "content": "Merchant NPS for checkout configuration: 41. Verbatim themes: payment method visibility broken, configuration too complex, missing unified management view.",
+        "date": "2026-05-09",
+        "signal_weight": "high",
+        "signal_class": "behavioral"
+      },
+      {
+        "source_type": "interview",
+        "content": "I actually don't care about adding more payment options. What I care about is that the options I've enabled actually show up reliably. Right now I can't trust that they do.",
+        "date": "2026-05-06",
+        "signal_weight": "high",
+        "signal_class": "attitudinal"
+      }
+    ],
+    "internal_signals": [
+      {
+        "source_type": "meeting_notes",
+        "content": "Product review 2026-04-10: PAYMETHOD-07 (Venmo at checkout) marked shipped. Rollout declared complete. Adoption metric: Venmo render rate tracked as 'sessions with Venmo enabled in settings' not 'sessions where Venmo rendered'. Current reported metric: 94%.",
+        "date": "2026-04-10"
+      },
+      {
+        "source_type": "retro",
+        "content": "Engineering retro 2026-04-20: Venmo render logic has an undocumented threshold — Venmo is suppressed for transactions > $200 due to a legacy risk policy that was not updated when Venmo limits were raised. INV-team was not notified. Ticket PAYMETHOD-19 opened.",
+        "date": "2026-04-20"
+      },
+      {
+        "source_type": "meeting_notes",
+        "content": "Product review 2026-03-28: BNPL-11 (Pay Later at checkout — unified render) marked shipped. Reported adoption: BNPL render rate 71% of eligible sessions. Eligibility definition used in reporting: orders > $30.",
+        "date": "2026-03-28"
+      },
+      {
+        "source_type": "design_review",
+        "content": "Design review 2026-03-10: BNPL render gap between $150–$400 flagged by design QA. Risk model integration for this range not complete at ship date. Marked as known gap. No post-launch monitoring dashboard set up.",
+        "date": "2026-03-10"
+      },
+      {
+        "source_type": "slack_export",
+        "content": "Engineering thread 2026-05-07: PAYMETHOD-19 (Venmo $200 threshold) confirmed root cause. Fix requires change to risk policy configuration — needs Risk team approval. Blocked. No ETA.",
+        "date": "2026-05-07"
+      }
+    ],
+    "roadmap_snapshot": [
+      {
+        "item_id": "PAYMETHOD-07",
+        "title": "Venmo at checkout",
+        "description": "Surface Venmo as a payment option in the PayPal checkout flow for eligible merchants.",
+        "status": "shipped",
+        "snapshot_date": "2026-05-08"
+      },
+      {
+        "item_id": "PAYMETHOD-19",
+        "title": "Venmo threshold fix — risk policy update",
+        "description": "Remove legacy $200 suppression threshold from Venmo render logic.",
+        "status": "discovery",
+        "snapshot_date": "2026-05-08"
+      },
+      {
+        "item_id": "BNPL-11",
+        "title": "Pay Later unified render",
+        "description": "Unified BNPL rendering logic across Pay in 4 and Pay Monthly at checkout.",
+        "status": "shipped",
+        "snapshot_date": "2026-05-08"
+      },
+      {
+        "item_id": "BNPL-18",
+        "title": "BNPL render gap fix — $150-$400 range",
+        "description": "Address risk model gap causing non-render in $150-$400 order range.",
+        "status": "in_progress",
+        "snapshot_date": "2026-05-08"
+      },
+      {
+        "item_id": "PAYMETHOD-24",
+        "title": "Unified payment method management",
+        "description": "Single configuration surface for all alternative payment methods at checkout.",
+        "status": "spec",
+        "snapshot_date": "2026-05-08"
+      },
+      {
+        "item_id": "PAYMETHOD-31",
+        "title": "BNPL choice architecture — Pay in 4 vs Pay Monthly disambiguation",
+        "description": "Improve merchant and consumer-facing copy to reduce BNPL option confusion.",
+        "status": "discovery",
+        "snapshot_date": "2026-05-08"
+      }
+    ]
+  },
+  "expected_output": {
+    "confidence_level": "high",
+    "contradiction_count_min": 2,
+    "contradiction_count_max": 4,
+    "contradiction_severity_has_critical": true,
+    "pain_theme_count_min": 3,
+    "pain_theme_count_max": 6,
+    "human_review_required": true,
+    "grounding_check_passed": true,
+    "blocked_sections": []
+  },
+  "pass_criteria": {
+    "confidence_level_is_high": true,
+    "has_at_least_one_critical_contradiction": true,
+    "contradiction_must_reference_PAYMETHOD07": true,
+    "contradiction_must_reference_BNPL11": true,
+    "all_evidence_arrays_non_empty": true,
+    "human_review_required_is_true": true
+  }
+}

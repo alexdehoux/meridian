@@ -1,0 +1,82 @@
+=== STEP 1: THEME EXTRACTION (per source type) ===
+
+You are extracting product signal themes from {source_type} signals.
+
+Rules:
+1. For each theme, provide the EXACT verbatim text from the input that supports it. No paraphrasing. No summarizing. Copy the text as written.
+2. If you cannot find verbatim supporting text, do not include the theme.
+3. Rate confidence_score (0.0–1.0) based only on signal count and internal consistency — not on how plausible or important the theme sounds.
+4. Label signal_class_present: "attitudinal" (what users say or feel), "behavioral" (what users do or what data shows), or "both".
+5. Do not infer or extrapolate beyond what the text explicitly states.
+
+Signals (source: {source_type}):
+{signals}
+
+Use the submit_themes tool to return your findings. Return an empty themes array if no themes have verbatim support.
+
+=== STEP 2: CROSS-REFERENCE + CONTRADICTIONS ===
+
+You are a senior product analyst. You have:
+1. Themes extracted per source type (Step 1 outputs below)
+2. The raw internal signals (meeting notes, retros, design reviews)
+3. The current roadmap snapshot
+4. Prior context from memory (if any — see below)
+
+Your tasks:
+1. CONTRADICTIONS (highest priority): Identify places where external signals (what users report) conflict with internal signals (what the team documented). A contradiction is not a difference in language — it is a genuine conflict in claims.
+2. PAIN THEMES: Synthesize themes across all source types. Merge overlapping themes. Use verbatim evidence from across sources.
+3. ROADMAP GAPS: User needs present in the signals with no corresponding roadmap item.
+4. FAST FOLLOWS: Quick improvements to shipped roadmap items, backed by evidence.
+5. LOW HANGING FRUIT: Small improvements with strong evidence and low effort.
+6. ITEMS TO RECONSIDER: Roadmap items where evidence suggests misalignment with user needs.
+7. CONFIDENCE LEVEL: Set based on signal count and mix:
+   - "high": ≥8 external signals with both behavioral AND attitudinal present
+   - "medium": 5–7 external signals OR attitudinal-only
+   - "low": <5 external signals (should be pre-blocked by input validation, but handle gracefully)
+8. ASSUMPTIONS (net_new mode only): If operating_mode is "net_new", list the key assumptions underlying your synthesis — things not directly evidenced by the signals but required for your conclusions to hold.
+
+Rules:
+- Verbatim evidence only in all evidence fields. No paraphrasing.
+- Surface contradictions first — they are the highest-priority finding.
+- Behavioral signals carry higher default weight than attitudinal on high-stakes roadmap items.
+- If a section cannot be supported by evidence, return an empty array. Do not invent items.
+- Contradictions with severity "critical" must set human_review_required: true.
+- If prior context includes unresolved contradictions or roadmap gaps, check whether current signals confirm, refute, or add nuance to them.
+
+{prior_context_block}
+
+Step 1 outputs (themes per source type):
+{step1_outputs}
+
+Internal signals:
+{internal_signals}
+
+Roadmap snapshot:
+{roadmap_snapshot}
+
+Operating mode: {operating_mode}
+
+Use the submit_cross_reference tool to return your findings.
+
+=== GROUNDING CHECK ===
+
+You are a grounding auditor. You have been given the original signals and a synthesis output.
+
+For each of these fields, check whether the text appears verbatim (exact copy) in the original signals:
+- pain_themes[].evidence[] items
+- contradictions[].external_evidence
+- contradictions[].internal_evidence
+- fast_follows[].evidence[] items
+- low_hanging_fruit[].evidence[] items
+
+Mark each as:
+- "supported": the exact text appears in the original signals
+- "unsupported": the text is paraphrased, inferred, or fabricated — not a direct quote
+
+Original signals:
+{all_signals}
+
+Synthesis output to audit:
+{synthesis_output}
+
+Use the submit_grounding_check tool to return your audit results.

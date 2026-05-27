@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+.next/
+.env.local
+tsconfig.tsbuildinfo
+
+# Runtime artifacts
+intelligence/*/outputs/
+intelligence/*/state/
+intelligence/*/memory/
+intelligence/*/observability/
+intelligence/*/feedback_log.json
+intelligence/*/evals/results/
+
+# Internal docs (not for public repo)
+docs/handoff-*.md
+docs/copywriting-requirements.md
+
+# Legacy test fixtures and inputs (pre-Meridian)
+intelligence/00-portfolio-synthesis/tests/test_integration.py
+intelligence/00-portfolio-synthesis/inputs/sample_discovery_brief_invoicing.json
+intelligence/00-portfolio-synthesis/inputs/sample_discovery_brief_storefront.json
+intelligence/01-discovery/inputs/merchant_invoicing_2026-05-11.json
+
+# Unused tc_001 fixtures (not referenced in run_evals.py)
+intelligence/00-portfolio-synthesis/evals/fixtures/tc_001_brief_finance_ops.json
+intelligence/00-portfolio-synthesis/evals/fixtures/tc_001_brief_merchant_intelligence.json
+intelligence/00-portfolio-synthesis/evals/fixtures/tc_001_brief_mid_market.json
+intelligence/00-portfolio-synthesis/evals/fixtures/tc_001_brief_platform_engineering.json
+intelligence/00-portfolio-synthesis/evals/fixtures/tc_001_brief_smb_growth.json
+
+# Prompt version history (only latest versions are public)
+intelligence/00-portfolio-synthesis/prompt_versions/portfolio_synthesis_v1.0.txt
+intelligence/00-portfolio-synthesis/prompt_versions/portfolio_synthesis_v2.0.txt
+intelligence/00-portfolio-synthesis/prompt_versions/portfolio_synthesis_v3.0.txt
+intelligence/01-discovery/prompt_versions/discovery_loop_v1.1.txt
+
+# Claude Code
+.claude/
+
+# OS
+.DS_Store

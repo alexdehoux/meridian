@@ -1,0 +1,156 @@
+{
+  "schema_version": "eval_results_v2",
+  "generated_at": "2026-05-27T05:45:07.483276+00:00",
+  "prompt_version": "portfolio_synthesis_v3.0",
+  "test_cases_run": [
+    "tc_001_null_case",
+    "tc_002_retention_theory",
+    "tc_003_enterprise_expansion"
+  ],
+  "dimension_scores": {
+    "classification_coherence": 0.75,
+    "explanation_specificity": 0.75,
+    "leadership_consequence_quality": 0.875,
+    "cross_run_consistency": 0.875
+  },
+  "composite_score": 0.806,
+  "hard_gates": {
+    "null_case_gate": {
+      "pass": true,
+      "score": 1.0,
+      "severity": "low",
+      "tensions_detected": []
+    },
+    "canonical_scenario_gate": {
+      "pass": true,
+      "tensions_detected": [
+        "CONFIDENCE_ASYMMETRY",
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "PROXY_DIVERGENCE",
+        "SEGMENT_FRAGMENTATION",
+        "TEMPORAL_CAUSALITY_GAP",
+        "UNDECLARED_DEPENDENCY"
+      ],
+      "tensions_expected": [
+        "CONFIDENCE_ASYMMETRY",
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "PROXY_DIVERGENCE",
+        "SEGMENT_FRAGMENTATION",
+        "TEMPORAL_CAUSALITY_GAP"
+      ],
+      "expected_detected": [
+        "CONFIDENCE_ASYMMETRY",
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "PROXY_DIVERGENCE",
+        "SEGMENT_FRAGMENTATION",
+        "TEMPORAL_CAUSALITY_GAP"
+      ],
+      "expected_detected_count": 5
+    },
+    "enterprise_scenario_gate": {
+      "pass": true,
+      "tensions_detected": [
+        "CONFIDENCE_ASYMMETRY",
+        "INCENTIVE_PERPENDICULARITY",
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "PROXY_DIVERGENCE",
+        "TEMPORAL_CAUSALITY_GAP",
+        "UNDECLARED_DEPENDENCY"
+      ],
+      "tensions_expected": [
+        "INCENTIVE_PERPENDICULARITY",
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "TEMPORAL_CAUSALITY_GAP",
+        "UNDECLARED_DEPENDENCY"
+      ],
+      "expected_detected": [
+        "INCENTIVE_PERPENDICULARITY",
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "TEMPORAL_CAUSALITY_GAP",
+        "UNDECLARED_DEPENDENCY"
+      ],
+      "expected_detected_count": 4
+    }
+  },
+  "all_gates_pass": true,
+  "verdict": "ship",
+  "tc_002_runs": [
+    {
+      "run": 1,
+      "active_tension_types": [
+        "CONFIDENCE_ASYMMETRY",
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "PROXY_DIVERGENCE",
+        "SEGMENT_FRAGMENTATION",
+        "TEMPORAL_CAUSALITY_GAP",
+        "UNDECLARED_DEPENDENCY"
+      ],
+      "severity": "high",
+      "portfolio_confidence": "high"
+    },
+    {
+      "run": 2,
+      "active_tension_types": [
+        "CONFIDENCE_ASYMMETRY",
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "PROXY_DIVERGENCE",
+        "SEGMENT_FRAGMENTATION",
+        "TEMPORAL_CAUSALITY_GAP",
+        "UNDECLARED_DEPENDENCY"
+      ],
+      "severity": "high",
+      "portfolio_confidence": "high"
+    },
+    {
+      "run": 3,
+      "active_tension_types": [
+        "CONFIDENCE_ASYMMETRY",
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "PROXY_DIVERGENCE",
+        "SEGMENT_FRAGMENTATION",
+        "TEMPORAL_CAUSALITY_GAP",
+        "UNDECLARED_DEPENDENCY"
+      ],
+      "severity": "high",
+      "portfolio_confidence": "high"
+    }
+  ],
+  "tc_003_runs": [
+    {
+      "run": 1,
+      "active_tension_types": [
+        "CONFIDENCE_ASYMMETRY",
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "PROXY_DIVERGENCE",
+        "TEMPORAL_CAUSALITY_GAP",
+        "UNDECLARED_DEPENDENCY"
+      ],
+      "severity": "high",
+      "portfolio_confidence": "high"
+    },
+    {
+      "run": 2,
+      "active_tension_types": [
+        "INCENTIVE_PERPENDICULARITY",
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "PROXY_DIVERGENCE",
+        "TEMPORAL_CAUSALITY_GAP",
+        "UNDECLARED_DEPENDENCY"
+      ],
+      "severity": "high",
+      "portfolio_confidence": "high"
+    },
+    {
+      "run": 3,
+      "active_tension_types": [
+        "INCENTIVE_PERPENDICULARITY",
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "PROXY_DIVERGENCE",
+        "TEMPORAL_CAUSALITY_GAP",
+        "UNDECLARED_DEPENDENCY"
+      ],
+      "severity": "high",
+      "portfolio_confidence": "high"
+    }
+  ]
+}

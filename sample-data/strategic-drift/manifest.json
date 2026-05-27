@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-05-14T18:48:03.280277",
+  "source": "Meridian Inputs.pdf",
+  "bundle_count": 6,
+  "files": [
+    "executive_strategy_bundle.json",
+    "smb_growth_bundle.json",
+    "mid_market_bundle.json",
+    "merchant_intelligence_bundle.json",
+    "merchant_research_bundle.json",
+    "finance_ops_bundle.json"
+  ],
+  "phase": "Phase 1 \u2014 Normalize narrative inputs into Meridian structured organizational signals",
+  "next_step": "Adapt these JSON files to the exact existing SignalBundle v1 schema if validation requires field remapping."
+}

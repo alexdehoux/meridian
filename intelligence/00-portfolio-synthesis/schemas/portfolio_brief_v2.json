@@ -1,0 +1,178 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PortfolioBriefV2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "source_briefs",
+    "team_count",
+    "human_review_required",
+    "review_reason",
+    "organizational_hypotheses",
+    "reinforcing_evidence",
+    "contradictory_evidence",
+    "hidden_operational_drivers",
+    "local_optimization_patterns",
+    "strategic_drift_assessment",
+    "leadership_consequences",
+    "recommended_interventions",
+    "active_tension_summary",
+    "portfolio_confidence"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "tension_type": {
+      "type": "string",
+      "enum": [
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "INCENTIVE_PERPENDICULARITY",
+        "PROXY_DIVERGENCE",
+        "UNDECLARED_DEPENDENCY",
+        "TEMPORAL_CAUSALITY_GAP",
+        "CONFIDENCE_ASYMMETRY",
+        "SEGMENT_FRAGMENTATION"
+      ]
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "const": "portfolio_brief_v2" },
+    "generated_at": { "type": "string" },
+    "source_briefs": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["session_id", "operating_mode", "theme_count", "gap_count"],
+        "properties": {
+          "session_id": { "type": "string" },
+          "operating_mode": { "type": "string" },
+          "theme_count": { "type": "integer", "minimum": 0 },
+          "gap_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "team_count": { "type": "integer", "minimum": 2 },
+    "human_review_required": { "type": "boolean" },
+    "review_reason": { "type": ["string", "null"] },
+    "organizational_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["statement", "source_teams", "reinforcement_count"],
+        "additionalProperties": false,
+        "properties": {
+          "statement": { "type": "string" },
+          "source_teams": { "type": "array", "items": { "type": "string" } },
+          "reinforcement_count": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "reinforcing_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "sources"],
+        "additionalProperties": false,
+        "properties": {
+          "claim": { "type": "string" },
+          "sources": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "contradictory_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "sources", "tension_type", "why_invisible"],
+        "additionalProperties": false,
+        "properties": {
+          "claim": { "type": "string" },
+          "sources": { "type": "array", "items": { "type": "string" } },
+          "tension_type": { "$ref": "#/definitions/tension_type" },
+          "why_invisible": { "type": "string" }
+        }
+      }
+    },
+    "hidden_operational_drivers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["driver", "evidence", "tension_type", "why_missed"],
+        "additionalProperties": false,
+        "properties": {
+          "driver": { "type": "string" },
+          "evidence": { "type": "string" },
+          "tension_type": { "$ref": "#/definitions/tension_type" },
+          "why_missed": { "type": "string" }
+        }
+      }
+    },
+    "local_optimization_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["team", "local_logic", "portfolio_consequence"],
+        "additionalProperties": false,
+        "properties": {
+          "team": { "type": "string" },
+          "local_logic": { "type": "string" },
+          "portfolio_consequence": { "type": "string" }
+        }
+      }
+    },
+    "strategic_drift_assessment": {
+      "type": "object",
+      "required": ["severity", "summary", "drift_vector", "confidence_basis", "active_tension_types"],
+      "additionalProperties": false,
+      "properties": {
+        "severity": { "type": "string", "enum": ["high", "medium", "low"] },
+        "summary": { "type": "string", "minLength": 1 },
+        "drift_vector": { "type": "string" },
+        "confidence_basis": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "active_tension_types": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/tension_type" },
+          "minItems": 1
+        }
+      }
+    },
+    "leadership_consequences": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "recommended_interventions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["action", "rationale", "tension_addressed", "urgency"],
+        "additionalProperties": false,
+        "properties": {
+          "action": { "type": "string" },
+          "rationale": { "type": "string" },
+          "tension_addressed": { "$ref": "#/definitions/tension_type" },
+          "urgency": { "type": "string", "enum": ["immediate", "near_term", "monitor"] }
+        }
+      }
+    },
+    "active_tension_summary": { "type": "string", "minLength": 1 },
+    "portfolio_confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+    "cross_team_owners": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["team", "accountability"],
+        "additionalProperties": false,
+        "properties": {
+          "team": { "type": "string" },
+          "accountability": { "type": "string" }
+        }
+      }
+    }
+  }
+}

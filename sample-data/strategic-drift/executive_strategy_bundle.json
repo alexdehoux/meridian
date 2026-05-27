@@ -1,0 +1,136 @@
+{
+  "schema_version": "signal_bundle_v1",
+  "session_id": "meridian-exec-strategy-q2-fy2026",
+  "created_at": "2026-05-09T08:00:00Z",
+  "context_age_days": 5,
+
+  "scenario_id": "strategic_drift_merchant_retention_q2_fy2026",
+  "company_context": "Multi-product commerce platform serving SMB, mid-market, and enterprise-transition merchants.",
+  "bundle_id": "executive_strategy_q2_fy2026",
+  "bundle_type": "strategic_drift",
+  "source_team": "Executive Product Leadership",
+  "timeframe": "Q2 FY2026",
+  "document_type": "commerce_growth_strategy",
+  "title": "Q2 FY2026 Commerce Growth Strategy",
+  "primary_objective": "Increase merchant retention through expanded platform activation and lifecycle engagement.",
+  "organizational_assumptions": [
+    "Merchants adopting a broader set of platform capabilities demonstrate higher long-term retention and expansion likelihood.",
+    "Platform exploration and multi-feature engagement are leading indicators of merchant health.",
+    "Improving activation and lifecycle engagement should improve long-term retention."
+  ],
+  "strategic_priorities": [
+    "Increase onboarding completion rates",
+    "Expand feature adoption across SMB and mid-market cohorts",
+    "Improve lifecycle engagement frequency",
+    "Increase dashboard engagement and workflow exploration"
+  ],
+  "observed_metrics": [
+    { "name": "activation_rate", "type": "success_metric", "value": null, "unit": "percent", "direction": "increase" },
+    { "name": "feature_breadth_per_merchant", "type": "success_metric", "value": null, "unit": "features", "direction": "increase" },
+    { "name": "weekly_active_merchants", "type": "success_metric", "value": null, "unit": "count", "direction": "increase" },
+    { "name": "onboarding_completion", "type": "success_metric", "value": null, "unit": "percent", "direction": "increase" },
+    { "name": "merchant_engagement_score", "type": "success_metric", "value": null, "unit": "score", "direction": "increase" }
+  ],
+  "evidence_snippets": [
+    "Cross-functional teams should prioritize initiatives that increase platform exploration and multi-feature engagement behavior."
+  ],
+  "local_interpretation": "Expanded platform activation and lifecycle engagement are expected to strengthen merchant retention.",
+  "emerging_observations": [],
+  "risks": [],
+  "recommended_actions": [
+    "Prioritize initiatives that increase platform exploration and multi-feature engagement behavior."
+  ],
+  "confidence_language": [
+    "Core operating assumption",
+    "Primary objective",
+    "Success metrics"
+  ],
+  "raw_source_summary": "Executive strategy memo defining the organization's Q2 retention theory: broader platform activation leads to stronger long-term retention.",
+
+  "external_signals": [
+    {
+      "source_type": "behavioral",
+      "content": "Activation rate designated as Q2 primary success metric with target direction: increase. Tracking merchants who activate 5+ platform features within 30 days of onboarding. Used as leading indicator of long-term merchant health across all segments.",
+      "date": "2026-05-01",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Feature breadth per merchant designated as core Q2 KPI. Target direction: increase. Operating theory: merchants adopting a broader set of platform capabilities demonstrate higher long-term retention and expansion likelihood. This metric drives Q3 roadmap investment.",
+      "date": "2026-05-01",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Onboarding completion rate targeted for improvement Q2-Q3. Strategy document states: improving activation and lifecycle engagement should directly improve long-term retention. Cross-functional teams to prioritize initiatives that increase platform exploration and multi-feature engagement behavior.",
+      "date": "2026-05-01",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Weekly active merchants and merchant engagement score designated as Q2 success metrics. Direction: increase. Dashboard engagement frequency and workflow exploration defined as proxy signals for merchant health. All teams aligned to these metrics as retention proxies.",
+      "date": "2026-05-01",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Q2 strategic framework: platform exploration and multi-feature engagement are defined as leading indicators of merchant health. All PM tracks have received this directive. Activation breadth is the organizational theory of change for retention improvement entering Q3.",
+      "date": "2026-05-02",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Lifecycle engagement frequency included as Q2 success metric alongside activation rate. Strategic priority: increase dashboard engagement and workflow exploration across SMB and mid-market cohorts. No differentiation by merchant GMV segment in the strategic directive.",
+      "date": "2026-05-03",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Feature adoption expansion designated as a Q2-Q3 priority across both SMB and mid-market cohorts. Strategy document does not differentiate retention drivers by GMV band. Activation-to-retention theory applied uniformly across merchant tiers.",
+      "date": "2026-05-04",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    }
+  ],
+
+  "internal_signals": [
+    {
+      "source_type": "meeting_notes",
+      "content": "Q2 strategy alignment meeting 2026-05-01: Operating theory confirmed and documented. Organizational assumptions: (1) merchants adopting a broader set of platform capabilities demonstrate higher long-term retention; (2) platform exploration and multi-feature engagement are leading indicators of merchant health; (3) improving activation and lifecycle engagement improves long-term retention. All PM tracks aligned. No contradicting signals raised at the executive level.",
+      "date": "2026-05-01"
+    },
+    {
+      "source_type": "retro",
+      "content": "Q1 retrospective and Q2 planning: Feature breadth activation identified as Q2 primary lever. All three PM tracks (SMB Growth, Mid-Market, Merchant Intelligence) reporting directionally positive on activation metrics. Q3 investment will deepen activation — moving merchants from surface-feature adoption to workflow-level adoption. Leadership confidence: high. Retention theory considered validated by Q1 activation performance.",
+      "date": "2026-05-02"
+    },
+    {
+      "source_type": "meeting_notes",
+      "content": "Q3 roadmap investment decision 2026-05-05: Activation depth initiative confirmed as primary Q3 investment. Rationale: expanded platform activation and lifecycle engagement are expected to strengthen merchant retention. No GMV-segment-specific analysis in the decision memo. Initiative applies uniformly to SMB and mid-market merchant cohorts.",
+      "date": "2026-05-05"
+    }
+  ],
+
+  "roadmap_snapshot": [
+    {
+      "item_id": "EXEC-S1",
+      "title": "Q3 Platform Exploration and Engagement Initiative",
+      "description": "Cross-functional program to increase platform exploration and multi-feature engagement across SMB and mid-market cohorts. Primary Q3 investment directed by executive strategy.",
+      "status": "in_progress",
+      "snapshot_date": "2026-05-08"
+    },
+    {
+      "item_id": "EXEC-S2",
+      "title": "Cross-Portfolio Merchant Health Dashboard",
+      "description": "Executive-level visibility into merchant health across segments. Inputs: activation rate, feature breadth, engagement score, onboarding completion. Does not include GMV capture rate.",
+      "status": "discovery",
+      "snapshot_date": "2026-05-08"
+    }
+  ]
+}

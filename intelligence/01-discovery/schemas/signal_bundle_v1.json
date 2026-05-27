@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SignalBundle",
+  "type": "object",
+  "required": ["schema_version", "session_id", "created_at", "external_signals", "internal_signals", "roadmap_snapshot", "context_age_days"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "signal_bundle_v1" },
+    "session_id": { "type": "string" },
+    "created_at": { "type": "string" },
+    "context_age_days": { "type": "integer" },
+    "bundle_type": { "type": "string" },
+    "source_team": { "type": "string" },
+    "bundle_id": { "type": "string" },
+    "organizational_assumptions": { "type": "array", "items": { "type": "string" } },
+    "operational_signals": { "type": "array", "items": { "type": "string" } },
+    "evidence_snippets": { "type": "array", "items": { "type": "string" } },
+    "observed_metrics": { "type": "array", "items": { "type": "object" } },
+    "local_interpretation": { "type": "string" },
+    "emerging_observations": { "type": "array", "items": { "type": "string" } },
+    "confidence_language": { "type": "array", "items": { "type": "string" } },
+    "recommended_actions": { "type": "array", "items": { "type": "string" } },
+    "external_signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_type", "content", "date", "signal_weight", "signal_class"],
+        "properties": {
+          "source_type": { "type": "string", "enum": ["interview", "nps", "support_ticket", "review", "behavioral"] },
+          "content": { "type": "string", "minLength": 1 },
+          "date": { "type": "string" },
+          "signal_weight": { "type": "string", "enum": ["high", "medium", "low"] },
+          "signal_class": { "type": "string", "enum": ["attitudinal", "behavioral"] }
+        }
+      }
+    },
+    "internal_signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_type", "content", "date"],
+        "properties": {
+          "source_type": { "type": "string", "enum": ["meeting_notes", "slack_export", "retro", "design_review", "postmortem"] },
+          "content": { "type": "string", "minLength": 1 },
+          "date": { "type": "string" }
+        }
+      }
+    },
+    "roadmap_snapshot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "title", "description", "status", "snapshot_date"],
+        "properties": {
+          "item_id": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "status": { "type": "string", "enum": ["discovery", "spec", "in_progress", "shipped"] },
+          "snapshot_date": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": "signal_bundle_v1",
+  "session_id": "meridian-smb-growth-q2-fy2026",
+  "created_at": "2026-05-08T09:00:00Z",
+  "context_age_days": 6,
+
+  "scenario_id": "strategic_drift_merchant_retention_q2_fy2026",
+  "company_context": "Multi-product commerce platform serving SMB, mid-market, and enterprise-transition merchants.",
+  "bundle_id": "smb_growth_weekly_review_2026_04_14",
+  "bundle_type": "strategic_drift",
+  "source_team": "SMB Growth",
+  "timeframe": "Week of April 14, 2026",
+  "document_type": "weekly_review",
+  "title": "SMB Growth Weekly Review",
+  "team_focus": "Onboarding activation and feature exploration optimization.",
+  "organizational_assumptions": [
+    "Broader platform exploration strengthens long-term merchant retention and ecosystem engagement.",
+    "Merchants engaging with 4+ platform features during onboarding are healthier early-retention cohorts.",
+    "Activation improvements can be extended into mid-market onboarding."
+  ],
+  "observed_metrics": [
+    { "name": "activation_rate", "previous_value": 41, "current_value": 64, "unit": "percent", "trend": "up", "delta": "+23 percentage points" },
+    { "name": "average_feature_adoption_per_merchant", "previous_value": 2.1, "current_value": 4.7, "unit": "features", "trend": "up", "delta": "+2.6 features" },
+    { "name": "onboarding_completion", "previous_value": null, "current_value": null, "unit": "percent", "trend": "up", "delta": "+29%" },
+    { "name": "dashboard_engagement_frequency", "previous_value": null, "current_value": null, "unit": "frequency", "trend": "up", "delta": "+34%" }
+  ],
+  "operational_signals": [
+    "Reporting dashboard setup",
+    "Automated invoice configuration",
+    "Lifecycle workflow exploration",
+    "Multi-feature onboarding prompts"
+  ],
+  "evidence_snippets": [
+    "Q2 onboarding improvements continue outperforming expectations across newly activated merchant cohorts.",
+    "Merchants engaging with 4+ platform features during onboarding show significantly higher 30-day activity retention."
+  ],
+  "local_interpretation": "Current data continues supporting the assumption that broader platform exploration strengthens long-term merchant retention and ecosystem engagement.",
+  "emerging_observations": [
+    "High feature breadth correlates with stronger 30-day activity retention.",
+    "Onboarding activation framework appears portable to mid-market onboarding flows."
+  ],
+  "risks": [
+    "Increased onboarding complexity for low-volume merchants",
+    "Rising support volume during initial configuration period"
+  ],
+  "recommended_actions": [
+    "Extend current onboarding activation framework into mid-market onboarding flows beginning Q3."
+  ],
+  "confidence_language": [
+    "Outperforming expectations",
+    "Current data continues supporting the assumption",
+    "No material retention concerns identified at this time"
+  ],
+  "raw_source_summary": "Growth team observes strong activation gains and recommends expanding activation-oriented onboarding into mid-market cohorts.",
+
+  "external_signals": [
+    {
+      "source_type": "behavioral",
+      "content": "Merchant activation rate: up from 41% to 64% — a 23-percentage-point increase quarter-over-quarter. Merchants engaging with 4+ platform features during onboarding show significantly higher 30-day activity retention. Metric is the primary Q2 team highlight. No GMV cohort breakdown applied — reported as aggregate across all SMB merchants.",
+      "date": "2026-04-14",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Average feature adoption per merchant: up from 2.1 to 4.7 features per merchant — a 2.6-feature increase. Q2 onboarding improvements continue outperforming expectations across newly activated merchant cohorts. Feature breadth is the primary activation signal and the basis for the team's confidence in the retention theory.",
+      "date": "2026-04-14",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Onboarding completion rate up 29% quarter-over-quarter. Attributed to onboarding redesign introducing multi-feature prompts and lifecycle workflow exploration. Dashboard engagement frequency up 34%. Both metrics trending positively and used to confirm activation strategy direction.",
+      "date": "2026-04-14",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Operational engagement signals trending positively: reporting dashboard setup, automated invoice configuration, and lifecycle workflow exploration all increasing among newly onboarded merchants. These engagement behaviors are tracked as activation success indicators by the SMB Growth team.",
+      "date": "2026-04-20",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Onboarding activation framework shows portability to mid-market onboarding flows. High feature breadth correlates with stronger 30-day activity retention in current cohort data. Team is recommending extension of the current framework into mid-market onboarding beginning Q3.",
+      "date": "2026-04-25",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "support_ticket",
+      "content": "Rising support volume during initial configuration period identified as a risk. Increased onboarding complexity for low-volume merchants flagged. Support tickets concentrated in the first 7 days post-onboarding. Team is monitoring but has not changed onboarding scope.",
+      "date": "2026-04-18",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Multi-feature onboarding prompts driving the breadth activation gains. Merchants receiving prompts for 4+ features in the first session show 30-day retention significantly above those receiving narrower onboarding. This is the primary evidence the team cites for extending the framework into mid-market.",
+      "date": "2026-04-28",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    }
+  ],
+
+  "internal_signals": [
+    {
+      "source_type": "meeting_notes",
+      "content": "SMB Growth team operating assumptions as of Q2 2026: (1) broader platform exploration strengthens long-term merchant retention and ecosystem engagement; (2) merchants engaging with 4+ platform features during onboarding are healthier early-retention cohorts; (3) activation improvements built for SMB can be extended into mid-market onboarding. These assumptions are the basis for the Q3 recommendation to expand the activation framework.",
+      "date": "2026-04-10"
+    },
+    {
+      "source_type": "retro",
+      "content": "Q2 activation sprint retrospective: current data continues supporting the assumption that broader platform exploration strengthens long-term merchant retention. Team confidence: high. Recommendation confirmed: extend current onboarding activation framework into mid-market onboarding flows beginning Q3. No material retention concerns identified at this time based on available metrics.",
+      "date": "2026-04-28"
+    },
+    {
+      "source_type": "slack_export",
+      "content": "#smb-growth 2026-04-29: 'Activation numbers are strong — high feature breadth is clearly correlating with better 30-day retention. Onboarding framework is working. Recommending we carry this into mid-market. No concerns on the current cohort data.' Team alignment confirmed on extending the activation approach.",
+      "date": "2026-04-29"
+    },
+    {
+      "source_type": "meeting_notes",
+      "content": "Q3 planning session 2026-05-06: Activation framework extension into mid-market confirmed as Q3 priority. Emerging observation logged: onboarding activation framework appears portable. No review of mid-market cohort GMV concentration health or cross-track signal analysis conducted prior to this recommendation.",
+      "date": "2026-05-06"
+    }
+  ],
+
+  "roadmap_snapshot": [
+    {
+      "item_id": "SMB-R1",
+      "title": "Mid-Market Onboarding Activation Expansion",
+      "description": "Extend current SMB onboarding activation framework into mid-market onboarding flows. Rationale: high feature breadth correlates with stronger 30-day retention in SMB cohorts.",
+      "status": "discovery",
+      "snapshot_date": "2026-05-08"
+    },
+    {
+      "item_id": "SMB-R2",
+      "title": "Multi-Feature Onboarding Prompts v2",
+      "description": "Expand multi-feature onboarding prompts to cover additional platform workflows. Reduce support ticket volume in first 7 days post-onboarding.",
+      "status": "spec",
+      "snapshot_date": "2026-05-08"
+    }
+  ]
+}

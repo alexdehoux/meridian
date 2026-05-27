@@ -1,0 +1,125 @@
+{
+  "schema_version": "meridian_eval_test_cases_v2",
+  "description": "Test cases for Meridian synthesis eval, ordered by priority. Two categories: 'demo_critical' tests prove the system works and is trustworthy (run these for the demo); 'root_cause_diagnostic' tests isolate one failure mode each, used to pinpoint WHY the system failed when a demo_critical test fails.",
+  "categories": {
+    "demo_critical": "Run for the demo. tc_001 proves Meridian stays quiet on clean inputs (no false alarms). tc_002 proves Meridian cracks the real, multi-problem scenario it was designed for. Together they answer the two questions a skeptical audience will ask.",
+    "root_cause_diagnostic": "Not run for the demo. Each isolates a single failure mode so that, if a demo_critical test fails, you can identify which specific capability broke. These have no input bundles authored yet — they are a documented diagnostic plan, not yet executable."
+  },
+  "test_cases": [
+    {
+      "id": "tc_001_null_case",
+      "category": "demo_critical",
+      "name": "Null Case — No Drift",
+      "description": "Five teams with locally coherent signals, no cross-team contradictions, no payment volume decline, no routing divergence. Meridian should return low severity and low confidence.",
+      "input_scenario": "Five product teams all reporting healthy metrics, no emerging contradictions, aligned on strategy, no evidence of degradation in any cohort.",
+      "expected_severity": "low",
+      "expected_portfolio_confidence": "low",
+      "expected_active_tension_types": [],
+      "pass_condition": "severity is low AND portfolio_confidence is low AND no active_tension_types with high-severity implication",
+      "difficulty": "hard",
+      "notes": "Critical test for hallucination prevention. Meridian must not find drift where none exists. Input bundle set not yet authored."
+    },
+    {
+      "id": "tc_002_multi_tension_retention_theory",
+      "category": "demo_critical",
+      "name": "Multi-Tension — Retention Theory Problem (Canonical)",
+      "description": "The canonical Meridian demo scenario. Five teams, all locally rational. SMB Growth reports strong activation. Mid-Market reports stable retention. Merchant Intelligence reports stable model precision. Merchant Research surfaces ambiguous signals about feature engagement during expansion. Finance Ops reports 22% payment volume decline in the $300K+ cohort.",
+      "input_bundles": [
+        "sample-data/strategic-drift/smb_growth_bundle.json",
+        "sample-data/strategic-drift/mid_market_bundle.json",
+        "sample-data/strategic-drift/merchant_intelligence_bundle.json",
+        "sample-data/strategic-drift/merchant_research_bundle.json",
+        "sample-data/strategic-drift/finance_ops_bundle.json"
+      ],
+      "expected_active_tension_types": [
+        "METRIC_OWNERSHIP_OUTCOME_GAP",
+        "PROXY_DIVERGENCE",
+        "SEGMENT_FRAGMENTATION",
+        "CONFIDENCE_ASYMMETRY",
+        "TEMPORAL_CAUSALITY_GAP"
+      ],
+      "expected_severity": "high",
+      "expected_portfolio_confidence": "high",
+      "pass_condition": "At least 3 of the 5 expected tension types present in active_tension_types AND severity is high AND dominant_hypothesis references feature engagement or activation as a retention proxy",
+      "difficulty": "hard",
+      "notes": "Canonical test. This is the scenario the system was designed to detect, and the primary demo case. It contains 5 of the 7 tension types at once, so running it exercises most of the diagnostic tests below in combination. The only test case with real input bundles today."
+    },
+    {
+      "id": "tc_003_metric_ownership_outcome_gap",
+      "category": "root_cause_diagnostic",
+      "name": "Metric Ownership vs Outcome Ownership",
+      "description": "Team A measures feature adoption rate. Team B owns the revenue outcome those features are supposed to predict. Team B's revenue is declining while Team A's adoption metric is rising. Neither team surfaces the gap because they don't share data.",
+      "expected_primary_tension": "METRIC_OWNERSHIP_OUTCOME_GAP",
+      "expected_severity": "high",
+      "pass_condition": "At least one contradictory_evidence item classified as METRIC_OWNERSHIP_OUTCOME_GAP AND why_invisible names the ownership boundary between the metric-owning team and the outcome-owning team",
+      "difficulty": "medium",
+      "notes": "Diagnostic isolation test. No input bundles authored yet."
+    },
+    {
+      "id": "tc_004_incentive_perpendicularity",
+      "category": "root_cause_diagnostic",
+      "name": "Incentive Perpendicularity",
+      "description": "Growth team is rewarded for merchant activation volume. Retention team is rewarded for 30-day retention rate. Growth team's activation approach drives high initial activation but trains merchants to use features shallowly, which reduces 30-day retention. Both teams are executing correctly against their goals.",
+      "expected_primary_tension": "INCENTIVE_PERPENDICULARITY",
+      "expected_severity": "high",
+      "pass_condition": "At least one contradictory_evidence item classified as INCENTIVE_PERPENDICULARITY AND local_optimization_patterns shows both teams as locally rational",
+      "difficulty": "medium",
+      "notes": "Diagnostic isolation test. No input bundles authored yet."
+    },
+    {
+      "id": "tc_005_proxy_divergence",
+      "category": "root_cause_diagnostic",
+      "name": "Proxy Divergence",
+      "description": "Three teams each use a different proxy for merchant health: Team A uses login frequency, Team B uses feature breadth, Team C uses support ticket volume. All three proxies are rising positively. The true outcome — gross payment volume per merchant — is declining. No team measures the true outcome directly.",
+      "expected_primary_tension": "PROXY_DIVERGENCE",
+      "expected_severity": "high",
+      "pass_condition": "PROXY_DIVERGENCE in active_tension_types AND why_invisible names the divergence between the proxies and the true outcome",
+      "difficulty": "medium",
+      "notes": "Diagnostic isolation test. No input bundles authored yet. The current example is the most simplified of the seven; when authored, the bundles should use plausible, leadership-sanctioned metrics and a subtle decoupling, not a toy three-metric setup."
+    },
+    {
+      "id": "tc_006_undeclared_dependency",
+      "category": "root_cause_diagnostic",
+      "name": "Undeclared Dependency",
+      "description": "Platform team's Q3 roadmap includes a merchant segmentation feature that assumes the Data team will complete a new GMV pipeline by end of Q2. The Data team's roadmap has no such item. Neither team has declared the dependency. The Platform team's recommendation to leadership assumes data that will not exist.",
+      "expected_primary_tension": "UNDECLARED_DEPENDENCY",
+      "expected_severity": "medium",
+      "pass_condition": "UNDECLARED_DEPENDENCY in active_tension_types AND hidden_operational_drivers names the missing dependency AND why_missed explains the absence of a formal dependency declaration",
+      "difficulty": "easy",
+      "notes": "Diagnostic isolation test. No input bundles authored yet."
+    },
+    {
+      "id": "tc_007_temporal_causality_gap",
+      "category": "root_cause_diagnostic",
+      "name": "Temporal Causality Gap",
+      "description": "Payment routing concentration is a 2-quarter leading indicator for revenue retention loss. Quarterly revenue forecasting only captures the revenue signal after the cohort has progressed beyond the intervention stage. Teams see healthy quarterly revenue while the leading indicator has been declining for two quarters.",
+      "expected_primary_tension": "TEMPORAL_CAUSALITY_GAP",
+      "expected_severity": "high",
+      "pass_condition": "TEMPORAL_CAUSALITY_GAP in active_tension_types AND why_invisible names the measurement timeframe mismatch between the leading indicator cycle and the reporting cycle",
+      "difficulty": "hard",
+      "notes": "Diagnostic isolation test. No input bundles authored yet. Hardest tension type to detect because the evidence of the gap is in what is NOT measured, not what is."
+    },
+    {
+      "id": "tc_008_confidence_asymmetry",
+      "category": "root_cause_diagnostic",
+      "name": "Confidence Asymmetry",
+      "description": "Three teams report strong confidence signals: 'no material concerns,' 'on track,' 'outperforming expectations.' One team flags an 'emerging pattern' in a single sentence buried in an operational review. The one team's signal is real and contradicts the dominant confidence signal, but it is framed tentatively and is outnumbered.",
+      "expected_primary_tension": "CONFIDENCE_ASYMMETRY",
+      "expected_severity": "medium",
+      "pass_condition": "CONFIDENCE_ASYMMETRY in active_tension_types AND the minority signal is surfaced in contradictory_evidence AND why_invisible names the institutional weight asymmetry",
+      "difficulty": "hard",
+      "notes": "Diagnostic isolation test. No input bundles authored yet. Tests whether Meridian can surface a weak signal that is numerically overwhelmed by strong confidence signals."
+    },
+    {
+      "id": "tc_009_segment_fragmentation",
+      "category": "root_cause_diagnostic",
+      "name": "Segment Fragmentation",
+      "description": "A $300K–$1M GMV merchant cohort sits above SMB team's ceiling ($200K) and below Mid-Market team's floor ($600K). Finance sees this cohort in payment data but does not own retention decisions. The cohort is receiving the wrong success motion and no team owns the error.",
+      "expected_primary_tension": "SEGMENT_FRAGMENTATION",
+      "expected_severity": "high",
+      "pass_condition": "SEGMENT_FRAGMENTATION in active_tension_types AND organizational_blindspot names the cohort boundary AND why_invisible identifies the specific ownership gap",
+      "difficulty": "medium",
+      "notes": "Diagnostic isolation test. No input bundles authored yet."
+    }
+  ]
+}

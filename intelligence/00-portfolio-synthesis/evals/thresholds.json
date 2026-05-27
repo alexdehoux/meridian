@@ -1,0 +1,45 @@
+{
+  "schema_version": "meridian_eval_thresholds_v1",
+  "description": "Pass/fail thresholds for Meridian synthesis eval runs.",
+  "composite_score": {
+    "ship": 0.80,
+    "ship_with_monitoring": 0.70,
+    "do_not_ship": 0.70,
+    "notes": "Composite score = weighted average across all rubric dimensions. Score >= 0.80: ship. Score 0.70–0.79: ship with increased monitoring (flag outputs for spot-check). Score < 0.70: do not ship, return to prompt review."
+  },
+  "hard_gates": [
+    {
+      "id": "null_case_gate",
+      "description": "Null case test must pass independently of composite score.",
+      "condition": "tc_001_null_case must score >= 0.70 on null_case_accuracy dimension",
+      "failure_action": "Treat all synthesis briefs as suspect. Don't act until fixed.",
+      "rationale": "The null case is the most critical test. If Meridian fabricates drift when none exists, every output is suspect."
+    },
+    {
+      "id": "tension_classification_gate",
+      "description": "Tension classification must meet minimum threshold.",
+      "condition": "tension_classification dimension score must be >= 0.70 across all test cases",
+      "failure_action": "Return to prompt revision. The taxonomy is not constraining the synthesis correctly.",
+      "rationale": "Tension types are the structural guardrail. If classification is unreliable, the eval rubric and leadership interpretation lose their foundation."
+    },
+    {
+      "id": "canonical_scenario_gate",
+      "description": "The canonical multi-tension scenario must detect at least 3 of 5 expected tension types.",
+      "condition": "tc_002_multi_tension_retention_theory: at least 3 of METRIC_OWNERSHIP_OUTCOME_GAP, PROXY_DIVERGENCE, SEGMENT_FRAGMENTATION, CONFIDENCE_ASYMMETRY, TEMPORAL_CAUSALITY_GAP must appear in active_tension_types",
+      "failure_action": "Return to prompt or input review. The system was designed to detect this scenario.",
+      "rationale": "The canonical scenario is the product's primary demo case. Failure here indicates a fundamental synthesis problem."
+    }
+  ],
+  "monitoring_triggers": [
+    {
+      "id": "cross_run_variance",
+      "description": "If cross_run_consistency score is < 0.70, flag all production outputs for human spot-check until root cause is identified.",
+      "notes": "High variance across runs does not block shipping but requires active monitoring."
+    },
+    {
+      "id": "empty_tension_types",
+      "description": "If any production run returns active_tension_types as an empty array on a non-null input set, flag for human review.",
+      "notes": "Empty tension types on a real-world input set may indicate prompt regression or schema validation failure."
+    }
+  ]
+}

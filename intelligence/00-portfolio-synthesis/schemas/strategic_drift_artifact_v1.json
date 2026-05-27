@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "strategic_drift_artifact_v1",
+  "title": "Strategic Drift Artifact v1",
+  "description": "Canonical executive-grade output of Meridian organizational intelligence synthesis. Rendering-native, frontend-native, export-native. Derived deterministically from portfolio_brief_v2.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "source_brief_version",
+    "team_count",
+    "status",
+    "severity",
+    "drift_vector",
+    "dominant_hypothesis",
+    "reinforcing_evidence",
+    "contradictory_evidence",
+    "hidden_operational_driver",
+    "organizational_blindspot",
+    "executive_consequence",
+    "recommended_intervention"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "strategic_drift_artifact_v1"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_brief_version": {
+      "type": "string",
+      "description": "Schema version of the source portfolio_brief this was derived from."
+    },
+    "team_count": {
+      "type": "integer",
+      "minimum": 2,
+      "description": "Number of teams whose signal data contributed to this synthesis."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Strategic Drift Detected",
+        "Drift Signals Present",
+        "Early Drift Indicators",
+        "No Drift Detected"
+      ],
+      "description": "Human-readable status label derived from severity."
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["high", "medium", "low"],
+      "description": "Machine-readable severity for UI rendering and alerting."
+    },
+    "drift_vector": {
+      "type": "string",
+      "minLength": 10,
+      "description": "One sentence. The direction of divergence: what is growing, what is weakening, in which cohort."
+    },
+    "dominant_hypothesis": {
+      "type": "string",
+      "minLength": 10,
+      "description": "The primary theory of change the organization is executing against. Output begins here — this is the Meridian experience."
+    },
+    "reinforcing_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      },
+      "description": "The real, specific data that makes the dominant hypothesis feel validated. Evidence is genuine — it explains why the hypothesis persists."
+    },
+    "contradictory_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      },
+      "description": "The specific data that contradicts the dominant hypothesis but stays invisible, normalized, or misclassified inside the organization."
+    },
+    "hidden_operational_driver": {
+      "type": "string",
+      "minLength": 10,
+      "description": "The factor that actually predicts the outcome the org is trying to model — absent from current scoring because it crosses team or data boundaries."
+    },
+    "organizational_blindspot": {
+      "type": "string",
+      "minLength": 10,
+      "description": "The structural reason the hidden driver was never incorporated. Names a system boundary, ownership gap, or data access constraint — not human failure."
+    },
+    "executive_consequence": {
+      "type": "string",
+      "minLength": 10,
+      "description": "What happens if the drift continues. Names the cohort, the metric, and the decision lag. Not 'retention may decline' — the concrete mechanism."
+    },
+    "recommended_intervention": {
+      "type": "string",
+      "minLength": 10,
+      "description": "The specific, decision-level action that addresses the structural cause. Names the metric, the owner, the data source, the concrete action."
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "schema_version": "signal_bundle_v1",
+  "session_id": "meridian-finance-ops-q2-fy2026",
+  "created_at": "2026-05-09T07:00:00Z",
+  "context_age_days": 5,
+
+  "scenario_id": "strategic_drift_merchant_retention_q2_fy2026",
+  "company_context": "Multi-product commerce platform serving SMB, mid-market, and enterprise-transition merchants.",
+  "bundle_id": "finance_platform_ops_review_q2_fy2026",
+  "bundle_type": "strategic_drift",
+  "source_team": "Finance Strategy + Platform Operations",
+  "timeframe": "Q2 FY2026",
+  "document_type": "finance_ops_review",
+  "title": "Finance + Platform Operations Review",
+  "review_scope": "GMV concentration health and operational infrastructure stability across expanding mid-market merchant cohorts.",
+  "organizational_assumptions": [
+    "Stable merchant retention and platform engagement indicate current revenue concentration health.",
+    "Concentration variability among expanding merchants may reflect expected operational diversification.",
+    "Activation and engagement expansion remains appropriate entering Q3 while monitoring concentration trends."
+  ],
+  "observed_metrics": [
+    { "name": "merchant_retention", "current_value": 84, "unit": "percent", "trend": "stable" },
+    { "name": "total_active_merchant_accounts", "current_value": null, "unit": "accounts", "trend": "up", "delta": "+12%" },
+    { "name": "reporting_and_automation_usage", "current_value": null, "unit": "usage", "trend": "up", "delta": "+11%" },
+    { "name": "average_payment_volume_processed_through_platform", "current_value": null, "unit": "payment_volume", "trend": "down", "delta": "-22%", "segment": "$300K+ annual GMV merchants", "time_window": "past two quarters" }
+  ],
+  "operational_signals": [
+    "Persistent reconciliation workflows",
+    "Stable accounting integrations",
+    "Recurring operational automation usage",
+    "Infrastructure-level reporting dependency",
+    "Stable platform activity despite reduced percentage of payment volume processed through the platform",
+    "Multi-platform payment routing",
+    "Parallel operational experimentation",
+    "Declining platform concentration over time"
+  ],
+  "evidence_snippets": [
+    "Overall merchant retention and platform engagement remain stable across primary mid-market segments.",
+    "Average payment volume processed through the platform declined 22% across several merchants within the $300K+ annual GMV cohort over the past two quarters.",
+    "Merchants with the highest retained payment routing concentration consistently demonstrate persistent reconciliation workflows, stable accounting integrations, recurring operational automation usage, and infrastructure-level reporting dependency.",
+    "Several expanding merchants maintained stable platform activity, recurring workflow usage, reporting engagement, and active operational accounts while simultaneously reducing the percentage of payment volume processed through the platform.",
+    "Merchants demonstrating the highest feature engagement and onboarding exploration activity also showed increased likelihood of multi-platform payment routing, parallel operational experimentation, and declining platform concentration over time."
+  ],
+  "local_interpretation": "Observed concentration variability appears consistent with merchant expansion behavior and operational diversification during growth-stage transitions.",
+  "emerging_observations": [
+    "Economic dependency may be weakening in parts of the $300K+ merchant cohort despite stable account activity.",
+    "Operational dependency signals are associated with retained payment routing concentration.",
+    "Feature engagement and onboarding exploration may coincide with platform diversification behavior."
+  ],
+  "risks": [
+    "Increased support complexity among expanding merchants",
+    "Rising infrastructure fragmentation across multi-platform merchants",
+    "Higher operational servicing costs for diversified merchant accounts"
+  ],
+  "recommended_actions": [
+    "Continue monitoring concentration trends while prioritizing activation and engagement expansion initiatives entering Q3."
+  ],
+  "confidence_language": [
+    "Overall merchant retention and platform engagement remain stable",
+    "No immediate revenue concentration risks identified at current retention levels",
+    "Continue monitoring"
+  ],
+  "raw_source_summary": "Finance and Platform Ops show stable retention and engagement, but payment volume processed through the platform is declining among several high-GMV merchants.",
+
+  "external_signals": [
+    {
+      "source_type": "behavioral",
+      "content": "Average payment volume processed through the platform declined 22% across several merchants within the $300K+ annual GMV cohort over the past two quarters. Overall merchant retention and platform engagement remain stable across primary mid-market segments. Declining platform concentration classified internally as merchant expansion diversification behavior.",
+      "date": "2026-05-01",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Merchants with the highest retained payment routing concentration consistently demonstrate: persistent reconciliation workflows, stable accounting integrations, recurring operational automation usage, and infrastructure-level reporting dependency. These operational depth signals are associated with retained GMV concentration.",
+      "date": "2026-05-02",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Several expanding merchants maintained stable platform activity, recurring workflow usage, reporting engagement, and active operational accounts while simultaneously reducing the percentage of payment volume processed through the platform. Stable engagement metrics and declining payment concentration are co-occurring — not mutually exclusive.",
+      "date": "2026-05-01",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Critical finding: merchants demonstrating the highest feature engagement and onboarding exploration activity also showed increased likelihood of multi-platform payment routing, parallel operational experimentation, and declining platform concentration over time. High engagement and GMV concentration decline are correlated — not inversely related as the retention theory assumes.",
+      "date": "2026-05-03",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Merchant retention at 84% (stable). Total active merchant accounts up 12%. Reporting and automation usage up 11%. Engagement metrics healthy. However: economic dependency may be weakening in parts of the $300K+ merchant cohort despite stable account activity.",
+      "date": "2026-05-01",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Operational dependency signals identified as leading indicators of retained GMV concentration: persistent reconciliation workflows, stable accounting integrations, recurring operational automation usage, infrastructure-level reporting dependency. Merchants lacking these operational depth signals show higher likelihood of declining payment volume concentration.",
+      "date": "2026-05-04",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Emerging observation: feature engagement and onboarding exploration may coincide with platform diversification behavior rather than predicting retention. Observed pattern: merchants reducing platform GMV concentration while maintaining high feature engagement and account activity. Concentrated routing merchants show operational depth signals, not feature breadth signals.",
+      "date": "2026-05-05",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Operational risks flagged: increased support complexity among expanding merchants, rising infrastructure fragmentation across multi-platform merchants, higher operational servicing costs for diversified merchant accounts. Finance recommendation: continue monitoring concentration trends while prioritizing activation and engagement expansion entering Q3.",
+      "date": "2026-05-06",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    }
+  ],
+
+  "internal_signals": [
+    {
+      "source_type": "meeting_notes",
+      "content": "Finance + Platform Ops operating assumptions Q2 2026: (1) stable merchant retention and platform engagement indicate current revenue concentration health; (2) concentration variability among expanding merchants may reflect expected operational diversification; (3) activation and engagement expansion remains appropriate entering Q3 while monitoring concentration trends. GMV concentration decline in $300K+ cohort noted but classified as merchant expansion behavior.",
+      "date": "2026-05-01"
+    },
+    {
+      "source_type": "retro",
+      "content": "Finance Q2 retrospective: overall merchant retention and platform engagement remain stable. No immediate revenue concentration risks identified at current retention levels. Observed concentration variability appears consistent with merchant expansion behavior and operational diversification during growth-stage transitions. Recommendation: continue monitoring. No escalation to product team.",
+      "date": "2026-04-29"
+    },
+    {
+      "source_type": "slack_export",
+      "content": "#finance-platform-ops 2026-05-05: 'The 22% volume decline in $300K+ merchants is worth watching. The accounts are still active, workflows are running, engagement is stable — but they're routing less through us. We're categorizing it as diversification behavior for now. Recommending we keep monitoring while expanding activation and engagement initiatives. Not escalating to product.' No product team notification.",
+      "date": "2026-05-05"
+    },
+    {
+      "source_type": "postmortem",
+      "content": "Q2 concentration health review 2026-05-07: Operational dependency signals (reconciliation workflows, accounting integrations, operational automation, infrastructure reporting) are the clearest leading indicators of retained payment routing concentration in the $300K+ cohort. Feature engagement and onboarding exploration are not leading indicators of retained concentration — they appear to coincide with diversification. This finding has not been shared with the Product team.",
+      "date": "2026-05-07"
+    }
+  ],
+
+  "roadmap_snapshot": [
+    {
+      "item_id": "FO-R1",
+      "title": "GMV Concentration Trend Monitoring",
+      "description": "Continue monitoring concentration trends in $300K+ GMV cohort. Alert threshold: 30%+ decline from onboarding-period routing concentration. No intervention recommended at current trend rate.",
+      "status": "in_progress",
+      "snapshot_date": "2026-05-08"
+    },
+    {
+      "item_id": "FO-R2",
+      "title": "Operational Dependency Signal Analysis",
+      "description": "Analyze which operational dependency signals (reconciliation workflows, accounting integrations, automation usage, reporting) best predict retained GMV concentration. Input for retention model improvements.",
+      "status": "discovery",
+      "snapshot_date": "2026-05-08"
+    }
+  ]
+}

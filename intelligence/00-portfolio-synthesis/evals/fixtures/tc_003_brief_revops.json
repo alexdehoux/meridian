@@ -1,0 +1,80 @@
+{
+  "schema_version": "discovery_brief_v2",
+  "prompt_version": "discovery_loop_v1.2",
+  "session_id": "tc_003_revops_q2_2026",
+  "generated_at": "2026-05-01T00:00:00+00:00",
+  "operating_mode": "existing_product",
+  "prior_context_applied": [],
+  "stale_context_warning": false,
+  "confidence_level": "medium",
+  "confidence_rationale": "ARR growth is strong. New enterprise logos are tracking well against targets. Implementation lag and expansion ARR data is early-stage for the enterprise cohort — not enough accounts have completed implementation to draw firm conclusions.",
+  "signal_counts": { "external": 3, "internal": 5, "attitudinal": 1, "behavioral": 6 },
+  "pain_themes": [
+    {
+      "theme": "ARR is growing at 22% year-over-year — enterprise new logo ARR is tracking ahead of plan",
+      "frequency": "high",
+      "evidence": [
+        "Total ARR: $103M. Enterprise segment ARR: $18.4M, representing 18% of total and growing at 34% YoY.",
+        "Q2 new enterprise logo ARR: $1.37M, against a $1.1M target. Q2 bookings are the strongest enterprise quarter to date.",
+        "Net revenue retention across all segments: 108%. Enterprise segment NRR not yet reportable — insufficient accounts at the 12-month mark."
+      ],
+      "confidence_score": 0.91,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    },
+    {
+      "theme": "Enterprise expansion ARR is structurally lagged — the outcome signal won't be visible until Q3 or Q4 for the current cohort",
+      "frequency": "high",
+      "evidence": [
+        "Average enterprise implementation time: 4.8 months from signature to go-live. The 6 accounts in the current enterprise cohort are between 1 and 5 months post-signature.",
+        "Expansion ARR for enterprise accounts is typically triggered after the first successful implementation milestone and department-level adoption. No Q2 enterprise account has reached this stage.",
+        "The earliest enterprise expansion revenue from Q2 new logos is projected in Q4 at the soonest. Pipeline for expansion is not yet measurable."
+      ],
+      "confidence_score": 0.87,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    },
+    {
+      "theme": "Time-to-first-implementation-success is not tracked as a metric by any team — there is no system of record for this outcome",
+      "frequency": "medium",
+      "evidence": [
+        "RevOps reviewed metric ownership across Sales, CS, Engineering, and Product. No team owns a 'time-to-first-implementation-success' or 'time-to-value' metric for enterprise accounts.",
+        "Sales closes to signature. CS measures NPS post-implementation. Engineering tracks deployment tickets. Product tracks feature adoption. The outcome metric that predicts expansion and renewal falls in the gap between these four reporting structures.",
+        "Expansion ARR projections are currently based on deal-brief estimates from Sales, not on observed implementation success rates. No validation loop exists."
+      ],
+      "confidence_score": 0.84,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    }
+  ],
+  "roadmap_gaps": [
+    {
+      "description": "No enterprise NRR data is available for the current cohort — insufficient accounts have reached the 12-month renewal mark. The enterprise NRR signal will not be available until Q4 at the earliest.",
+      "status": "active",
+      "priority": "medium"
+    },
+    {
+      "description": "No metric for time-to-first-implementation-success exists in any team's reporting. No team owns this metric, no dashboard tracks it, and no alert fires if implementation is delayed or stalls.",
+      "status": "discovery",
+      "priority": "high"
+    }
+  ],
+  "contradictions": [
+    {
+      "external_claim": "New enterprise logo ARR is tracking ahead of plan, and Q2 bookings are the strongest enterprise quarter to date.",
+      "external_evidence": "Q2 new enterprise logo ARR: $1.37M, against a $1.1M target.",
+      "internal_claim": "Expansion ARR — the primary driver of enterprise LTV — is not yet visible and won't be for 2+ quarters. The bookings signal is a leading indicator of revenue that will only materialize if implementations succeed.",
+      "internal_evidence": "Average enterprise implementation time: 4.8 months. No Q2 enterprise account has reached first implementation milestone. Expansion revenue projected Q4 at earliest.",
+      "severity": "moderate",
+      "implication": "If enterprise implementations are delayed or fail to reach the first-success milestone, the expansion ARR that the enterprise motion depends on will not materialize on the timeline the board is expecting. The bookings signal is real; the expansion revenue signal is 2 quarters behind it.",
+      "id": "revops-contradiction-001",
+      "resolved": false
+    }
+  ],
+  "assumptions": [
+    "Enterprise accounts will complete implementation and reach first-success milestone within the 4.8-month average timeline.",
+    "Expansion ARR projections from deal briefs are reliable proxies for actual expansion revenue."
+  ],
+  "fast_follows": [],
+  "reconsider": []
+}

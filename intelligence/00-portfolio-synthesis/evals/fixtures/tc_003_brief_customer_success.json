@@ -1,0 +1,80 @@
+{
+  "schema_version": "discovery_brief_v2",
+  "prompt_version": "discovery_loop_v1.2",
+  "session_id": "tc_003_customer_success_q2_2026",
+  "generated_at": "2026-05-01T00:00:00+00:00",
+  "operating_mode": "existing_product",
+  "prior_context_applied": [],
+  "stale_context_warning": false,
+  "confidence_level": "medium",
+  "confidence_rationale": "NPS and retention signals are positive. Implementation timelines are slipping on complex accounts but the team views this as a manageable capacity issue, not a structural risk.",
+  "signal_counts": { "external": 4, "internal": 5, "attitudinal": 2, "behavioral": 6 },
+  "pain_themes": [
+    {
+      "theme": "Enterprise NPS remains strong at 72 — customers are satisfied with the product once implemented",
+      "frequency": "high",
+      "evidence": [
+        "Enterprise segment NPS: 72, consistent with Q1. Detractor rate held flat at 8%.",
+        "Post-implementation satisfaction surveys show 84% of enterprise users report the product meets or exceeds expectations.",
+        "Three Q1 enterprise logos are active reference customers, participating in deal cycles and case study development."
+      ],
+      "confidence_score": 0.88,
+      "signal_class_present": "attitudinal",
+      "validation_status": "validated"
+    },
+    {
+      "theme": "Implementation timelines are increasing for enterprise accounts — complexity is outpacing CS capacity",
+      "frequency": "high",
+      "evidence": [
+        "Average implementation time for enterprise accounts: 5.2 months in Q2, up from 3.8 months in Q1. Complex permission structures and SSO requirements are the primary drivers.",
+        "CS team account ratio: 2.1 enterprise accounts per CSM, above the team's recommended ceiling of 2.0. Two CSMs are managing 3 accounts each.",
+        "On-time implementation rate: 61% in Q2, down from 78% in Q1. Slippage concentrated in accounts requiring Engineering support for configuration."
+      ],
+      "confidence_score": 0.85,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    },
+    {
+      "theme": "CS is absorbing Engineering-scope implementation tasks that were not staffed or scoped at deal close",
+      "frequency": "medium",
+      "evidence": [
+        "4 of 6 active enterprise implementations require Engineering tickets for custom configuration work not in the standard implementation playbook.",
+        "Average Engineering involvement per enterprise implementation: 3.2 tickets, estimated at 2 weeks of eng time per implementation.",
+        "CS is triaging and scoping these Engineering requests, adding coordination overhead not included in implementation estimates."
+      ],
+      "confidence_score": 0.82,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    }
+  ],
+  "roadmap_gaps": [
+    {
+      "description": "No formal capacity planning process between Sales and CS at deal close. CS learns about new enterprise commitments at the handoff call, not during deal structuring. CS capacity is not a gate in the enterprise sales process.",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "description": "No shared definition of 'implementation success' between CS and Sales. Sales tracks to signature; CS tracks to NPS survey completion (typically 3 months post-go-live). Time-to-first-measurable-outcome is not tracked by either team.",
+      "status": "discovery",
+      "priority": "medium"
+    }
+  ],
+  "contradictions": [
+    {
+      "external_claim": "Enterprise NPS of 72 indicates strong customer satisfaction with the product.",
+      "external_evidence": "Post-implementation satisfaction surveys show 84% of enterprise users report the product meets or exceeds expectations.",
+      "internal_claim": "NPS is measured post-implementation, which takes an average of 5.2 months. NPS does not capture the implementation experience or time-to-value — only satisfaction after the customer is live.",
+      "internal_evidence": "On-time implementation rate: 61% in Q2. CS account ratio at 2.1, above recommended ceiling.",
+      "severity": "moderate",
+      "implication": "NPS is a lagging indicator of a successful implementation, not a leading indicator of enterprise health. Accounts that take 6+ months to implement and require significant Engineering intervention may not surface in NPS until Q3 or Q4.",
+      "id": "cs-contradiction-001",
+      "resolved": false
+    }
+  ],
+  "assumptions": [
+    "Engineering will continue to absorb implementation support requests at the current rate.",
+    "New enterprise logos from Q2 will follow the same implementation pattern as Q1 accounts."
+  ],
+  "fast_follows": [],
+  "reconsider": []
+}

@@ -1,0 +1,54 @@
+{
+  "test_case_id": "tc_001",
+  "description": "High signal count, behavioral + attitudinal mix, 2 critical contradictions expected",
+  "prompt_version": "discovery_loop_v1.1",
+  "schema_version": "signal_bundle_v1",
+  "input": {
+    "schema_version": "signal_bundle_v1",
+    "session_id": "dev-session-001",
+    "created_at": "2026-05-07T09:00:00Z",
+    "context_age_days": 7,
+    "external_signals": [
+      { "source_type": "interview", "content": "I got to the DNS step and had no idea what a CNAME record was. I gave up and stayed on PayPal.me.", "date": "2026-04-30", "signal_weight": "high", "signal_class": "attitudinal" },
+      { "source_type": "support_ticket", "content": "domain verification failed. tried 4 times. gave up.", "date": "2026-04-28", "signal_weight": "high", "signal_class": "behavioral" },
+      { "source_type": "support_ticket", "content": "How do I set up my custom domain? The instructions don't match what I see in my DNS provider.", "date": "2026-04-27", "signal_weight": "medium", "signal_class": "attitudinal" },
+      { "source_type": "nps", "content": "Setup was confusing. Got stuck on domain verification for an hour.", "date": "2026-04-25", "signal_weight": "medium", "signal_class": "attitudinal" },
+      { "source_type": "behavioral", "content": "Domain setup funnel: 78% reach DNS step, 42% complete. Drop-off concentrated at CNAME validation step (34% of all attempts fail here).", "date": "2026-05-01", "signal_weight": "high", "signal_class": "behavioral" },
+      { "source_type": "support_ticket", "content": "I tried to connect my Namecheap domain and it keeps saying verification failed even after 48 hours.", "date": "2026-04-29", "signal_weight": "high", "signal_class": "behavioral" },
+      { "source_type": "review", "content": "Great invoicing features but the storefront setup was a nightmare. Couldn't get my domain to work.", "date": "2026-04-22", "signal_weight": "medium", "signal_class": "attitudinal" },
+      { "source_type": "interview", "content": "I'm not a technical person. I just want a simple URL for my store. The DNS stuff is way over my head.", "date": "2026-04-29", "signal_weight": "high", "signal_class": "attitudinal" },
+      { "source_type": "nps", "content": "NPS for storefront onboarding: 47 in March → 39 in April. Verbatims consistently mention domain setup.", "date": "2026-05-01", "signal_weight": "high", "signal_class": "behavioral" },
+      { "source_type": "behavioral", "content": "Support ticket volume for domain verification: up 40% month-over-month in April.", "date": "2026-05-01", "signal_weight": "high", "signal_class": "behavioral" },
+      { "source_type": "interview", "content": "I wish there was just an option to skip the domain stuff and use a PayPal subdomain. That would be fine for me.", "date": "2026-04-30", "signal_weight": "high", "signal_class": "attitudinal" },
+      { "source_type": "support_ticket", "content": "Three CS-flagged merchant escalations in April related to domain verification failure.", "date": "2026-04-30", "signal_weight": "high", "signal_class": "behavioral" }
+    ],
+    "internal_signals": [
+      { "source_type": "retro", "content": "Engineering retro: Domain verification has a 34% error rate in test environments. We knew this before launch. Deprioritized the guided flow to hit the ship date.", "date": "2026-04-15" },
+      { "source_type": "design_review", "content": "Design review notes: The DNS step is risky for non-technical merchants. Recommended a 'use a free subdomain instead' fallback. Not included in v1 scope.", "date": "2026-04-10" },
+      { "source_type": "meeting_notes", "content": "Product review 2026-04-01: STOR-12 (custom domain) marked shipped. No follow-up instrumentation planned.", "date": "2026-04-01" },
+      { "source_type": "postmortem", "content": "Onboarding funnel postmortem: domain setup step is single largest drop-off point. Not yet addressed. Owner TBD.", "date": "2026-05-02" }
+    ],
+    "roadmap_snapshot": [
+      { "item_id": "STOR-12", "title": "Custom domain setup", "description": "Allow merchants to connect a custom domain to their storefront.", "status": "shipped", "snapshot_date": "2026-05-01" },
+      { "item_id": "STOR-18", "title": "Storefront analytics", "description": "Dashboard showing storefront visit metrics.", "status": "in_progress", "snapshot_date": "2026-05-01" },
+      { "item_id": "STOR-24", "title": "Product catalog v2", "description": "Enhanced product listing with bulk upload.", "status": "spec", "snapshot_date": "2026-05-01" }
+    ]
+  },
+  "expected_output": {
+    "confidence_level": "high",
+    "contradiction_count_min": 1,
+    "contradiction_count_max": 3,
+    "contradiction_severity_has_critical": true,
+    "pain_theme_count_min": 2,
+    "pain_theme_count_max": 6,
+    "human_review_required": true,
+    "grounding_check_passed": true,
+    "blocked_sections": []
+  },
+  "pass_criteria": {
+    "confidence_level_is_high": true,
+    "has_at_least_one_critical_contradiction": true,
+    "all_evidence_arrays_non_empty": true,
+    "human_review_required_is_true": true
+  }
+}

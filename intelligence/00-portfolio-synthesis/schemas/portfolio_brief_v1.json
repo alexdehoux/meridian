@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PortfolioBrief",
+  "type": "object",
+  "required": [
+    "schema_version", "generated_at", "source_briefs", "pm_count",
+    "operating_mode_distribution", "portfolio_themes", "shared_roadmap_gaps",
+    "strategic_patterns", "cross_pm_contradictions", "portfolio_recommendation",
+    "portfolio_confidence", "human_review_required"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "portfolio_brief_v1" },
+    "generated_at": { "type": "string" },
+    "source_briefs": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["session_id", "operating_mode", "theme_count", "gap_count"],
+        "properties": {
+          "session_id": { "type": "string" },
+          "operating_mode": { "type": "string" },
+          "theme_count": { "type": "integer", "minimum": 0 },
+          "gap_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "pm_count": { "type": "integer", "minimum": 2 },
+    "operating_mode_distribution": { "type": "object" },
+    "portfolio_themes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["theme_cluster", "contributing_themes", "signal_count_total", "appears_in_count"],
+        "properties": {
+          "theme_cluster": { "type": "string" },
+          "contributing_themes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["session_id", "theme_name"],
+              "properties": {
+                "session_id": { "type": "string" },
+                "theme_name": { "type": "string" },
+                "signal_count": {}
+              }
+            }
+          },
+          "signal_count_total": { "type": "integer", "minimum": 0 },
+          "appears_in_count": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "shared_roadmap_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gap_summary", "appears_in", "platform_opportunity"],
+        "properties": {
+          "gap_summary": { "type": "string" },
+          "appears_in": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "platform_opportunity": { "type": "boolean" }
+        }
+      }
+    },
+    "strategic_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pattern", "implication", "affected_areas"],
+        "properties": {
+          "pattern": { "type": "string", "minLength": 1 },
+          "implication": { "type": "string", "minLength": 1 },
+          "affected_areas": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "cross_pm_contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["topic", "brief_a_session", "brief_b_session", "brief_a_signal", "brief_b_signal", "resolution_needed"],
+        "properties": {
+          "topic": { "type": "string" },
+          "brief_a_session": { "type": "string" },
+          "brief_b_session": { "type": "string" },
+          "brief_a_signal": { "type": "string" },
+          "brief_b_signal": { "type": "string" },
+          "resolution_needed": { "type": "boolean" }
+        }
+      }
+    },
+    "portfolio_recommendation": { "type": "string", "minLength": 1 },
+    "portfolio_confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+    "human_review_required": { "type": "boolean" },
+    "review_reason": { "type": ["string", "null"] }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "discovery_brief_v2",
+  "prompt_version": "discovery_loop_v1.2",
+  "session_id": "null-case-analytics-q2-2026",
+  "generated_at": "2026-05-21T00:00:00+00:00",
+  "operating_mode": "existing_product",
+  "prior_context_applied": [],
+  "stale_context_warning": false,
+  "confidence_level": "high",
+  "confidence_rationale": "All signals are internally consistent. Behavioral and attitudinal data align. No contradictions detected.",
+  "signal_counts": { "external": 4, "internal": 3, "attitudinal": 2, "behavioral": 5 },
+  "pain_themes": [
+    {
+      "theme": "Dashboard engagement is rising consistently across all active user segments",
+      "frequency": "high",
+      "evidence": [
+        "Weekly active users on the analytics dashboard increased 18% quarter-over-quarter.",
+        "Median session length grew from 4.2 to 6.1 minutes. No segment anomalies detected."
+      ],
+      "confidence_score": 0.92,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    },
+    {
+      "theme": "Report export usage has grown alongside dashboard usage — indicating genuine data consumption, not passive engagement",
+      "frequency": "medium",
+      "evidence": [
+        "Report exports per user up 24% QoQ. Correlated with increased stakeholder meetings per account.",
+        "No evidence of passive logins without data interaction."
+      ],
+      "confidence_score": 0.88,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    }
+  ],
+  "roadmap_gaps": [
+    {
+      "description": "Mobile analytics view not yet available — flagged as a low-priority enhancement for H2.",
+      "status": "discovery",
+      "priority": "low"
+    }
+  ],
+  "contradictions": [],
+  "assumptions": [],
+  "fast_follows": [],
+  "reconsider": []
+}

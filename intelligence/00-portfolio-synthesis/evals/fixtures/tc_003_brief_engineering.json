@@ -1,0 +1,69 @@
+{
+  "schema_version": "discovery_brief_v2",
+  "prompt_version": "discovery_loop_v1.2",
+  "session_id": "tc_003_engineering_q2_2026",
+  "generated_at": "2026-05-01T00:00:00+00:00",
+  "operating_mode": "existing_product",
+  "prior_context_applied": [],
+  "stale_context_warning": false,
+  "confidence_level": "high",
+  "confidence_rationale": "Sprint completion rate is high. Platform reliability is excellent. Data model refactor is in progress and tracking to schedule.",
+  "signal_counts": { "external": 2, "internal": 7, "attitudinal": 0, "behavioral": 8 },
+  "pain_themes": [
+    {
+      "theme": "Platform reliability and developer velocity are both at target levels following Q1 infrastructure work",
+      "frequency": "high",
+      "evidence": [
+        "Sprint completion rate: 98% over the last 6 sprints. P95 API latency: 180ms, within SLA.",
+        "Incident rate: 0 P1 incidents in Q2. Deployment frequency: 4.2 per week, up from 2.8 in Q1.",
+        "Mean time to recovery improved from 41 minutes to 9 minutes. Engineering team capacity is stable."
+      ],
+      "confidence_score": 0.96,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    },
+    {
+      "theme": "Data model refactor is underway — required for long-term scalability, tracking to Q3 completion",
+      "frequency": "high",
+      "evidence": [
+        "User-account data model refactor: 40% complete. Scope: normalize user identity schema, separate authentication from authorization, enable multi-tenant permission inheritance.",
+        "Estimated completion: Q3 (end of September). The refactor was scoped as a 14-week project beginning in Q1 week 6.",
+        "No external dependencies are blocked on this work in Engineering's current sprint plan. Refactor is a platform investment, not a feature deliverable."
+      ],
+      "confidence_score": 0.92,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    },
+    {
+      "theme": "Enterprise implementation support requests are increasing and absorbing unplanned Engineering capacity",
+      "frequency": "medium",
+      "evidence": [
+        "Engineering received 14 implementation-support tickets from Customer Success in Q2, up from 3 in Q1. Estimated at 28 engineering-days of unplanned work.",
+        "Tickets are primarily for custom configuration, data migration, and permission boundary work not in the standard deployment playbook.",
+        "No formal SLA or capacity allocation exists for implementation support. These requests are absorbed as interrupts."
+      ],
+      "confidence_score": 0.88,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    }
+  ],
+  "roadmap_gaps": [
+    {
+      "description": "No formal handoff protocol between Engineering and Customer Success for enterprise implementations requiring custom configuration. Tickets arrive without scoping, priority context, or deal-level urgency information.",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "description": "Data model refactor completion (Q3) is not flagged as a dependency blocker for any current product roadmap items. Engineering has not been informed of any feature timelines contingent on refactor completion.",
+      "status": "active",
+      "priority": "low"
+    }
+  ],
+  "contradictions": [],
+  "assumptions": [
+    "No product feature currently in development requires the data model refactor to be complete before Q3.",
+    "Implementation support ticket volume will not increase further as the enterprise account base grows."
+  ],
+  "fast_follows": [],
+  "reconsider": []
+}

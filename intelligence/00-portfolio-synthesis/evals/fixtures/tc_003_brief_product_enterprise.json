@@ -1,0 +1,69 @@
+{
+  "schema_version": "discovery_brief_v2",
+  "prompt_version": "discovery_loop_v1.2",
+  "session_id": "tc_003_product_enterprise_q2_2026",
+  "generated_at": "2026-05-01T00:00:00+00:00",
+  "operating_mode": "existing_product",
+  "prior_context_applied": [],
+  "stale_context_warning": false,
+  "confidence_level": "high",
+  "confidence_rationale": "Enterprise feature roadmap is progressing as planned. 87% of enterprise feature requests addressed. SSO and advanced permissions on track for Q2 release.",
+  "signal_counts": { "external": 3, "internal": 6, "attitudinal": 1, "behavioral": 5 },
+  "pain_themes": [
+    {
+      "theme": "Enterprise feature roadmap is on track — SSO, audit logs, and custom permission tiers are in active development for Q2 release",
+      "frequency": "high",
+      "evidence": [
+        "SSO (SAML 2.0) in active development. Design complete, engineering implementation in progress. Q2 release target.",
+        "Audit log module: 80% complete. Custom permission tiers: 65% complete. Both on schedule.",
+        "87% of enterprise feature requests captured in the last sales cycle are addressed in the current or next sprint."
+      ],
+      "confidence_score": 0.93,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    },
+    {
+      "theme": "Enterprise buyer feedback confirms SSO and advanced permissions are the primary blockers to expanding deployment within accounts",
+      "frequency": "high",
+      "evidence": [
+        "Post-sale interviews with 3 enterprise accounts: SSO is the #1 feature request blocking department-level expansion. Average of 2.1 additional departments waiting on SSO to expand usage.",
+        "Custom permission tiers cited by 2 of 3 accounts as required before finance and legal team onboarding can begin.",
+        "Completing SSO and permissions is estimated to unlock $1.2M in expansion ARR across the current enterprise portfolio."
+      ],
+      "confidence_score": 0.91,
+      "signal_class_present": "attitudinal",
+      "validation_status": "validated"
+    },
+    {
+      "theme": "Advanced reporting and analytics module is in discovery for Q3 — will address the second wave of enterprise expansion blockers",
+      "frequency": "medium",
+      "evidence": [
+        "Advanced reporting module scoped for Q3 based on enterprise account interviews.",
+        "Data export capabilities and role-based dashboards requested by 4 of 6 active enterprise accounts.",
+        "Q3 enterprise roadmap has budget and design approval."
+      ],
+      "confidence_score": 0.87,
+      "signal_class_present": "behavioral",
+      "validation_status": "validated"
+    }
+  ],
+  "roadmap_gaps": [
+    {
+      "description": "SSO implementation assumes the user-account data model refactor is complete before Q2 feature release. This dependency has not been formally confirmed with Engineering. Current SSO design requires a normalized user-identity schema that does not exist in the current data model.",
+      "status": "discovery",
+      "priority": "high"
+    },
+    {
+      "description": "No tracking of implementation success rate for enterprise accounts. Product team monitors feature adoption post-go-live but has no visibility into time-to-first-value or implementation health metrics.",
+      "status": "backlog",
+      "priority": "low"
+    }
+  ],
+  "contradictions": [],
+  "assumptions": [
+    "The Engineering data model refactor required for SSO will be completed before the Q2 SSO feature release date.",
+    "Enterprise accounts are progressing through implementation on schedule and will be ready to adopt SSO and permissions features upon release."
+  ],
+  "fast_follows": [],
+  "reconsider": []
+}

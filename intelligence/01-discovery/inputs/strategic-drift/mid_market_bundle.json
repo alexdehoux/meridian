@@ -1,0 +1,158 @@
+{
+  "schema_version": "signal_bundle_v1",
+  "session_id": "meridian-mid-market-q2-fy2026",
+  "created_at": "2026-05-08T10:00:00Z",
+  "context_age_days": 6,
+
+  "scenario_id": "strategic_drift_merchant_retention_q2_fy2026",
+  "company_context": "Multi-product commerce platform serving SMB, mid-market, and enterprise-transition merchants.",
+  "bundle_id": "mid_market_expansion_review_q2_fy2026",
+  "bundle_type": "strategic_drift",
+  "source_team": "Mid-Market Expansion",
+  "timeframe": "Q2 FY2026",
+  "document_type": "retention_review",
+  "title": "Mid-Market Expansion Review",
+  "team_focus": "Merchant retention and expansion stability across mid-market cohorts.",
+  "organizational_assumptions": [
+    "Stable merchant retention and activity indicate retention health.",
+    "Routing variability among expanding merchants is expected seasonal diversification.",
+    "Feature engagement expansion remains appropriate entering Q3."
+  ],
+  "observed_metrics": [
+    { "name": "merchant_retention", "current_value": 84, "unit": "percent", "trend": "stable" },
+    { "name": "weekly_merchant_activity", "current_value": null, "unit": "activity", "trend": "unchanged quarter-over-quarter" },
+    { "name": "reporting_and_automation_usage", "current_value": null, "unit": "usage", "trend": "up", "delta": "+11%" },
+    { "name": "cross_product_workflow_usage", "current_value": null, "unit": "usage", "trend": "up", "delta": "+18%" }
+  ],
+  "operational_signals": [
+    "Active platform accounts",
+    "Recurring invoice workflows",
+    "Reporting activity",
+    "Admin engagement",
+    "Reduced payment routing concentration among several $300K–$1M GMV merchants"
+  ],
+  "evidence_snippets": [
+    "Overall mid-market merchant retention remains stable despite increased merchant expansion activity and onboarding experimentation across adjacent product surfaces.",
+    "Several merchants within the $300K–$1M GMV cohort reduced payment routing concentration over the past two quarters while maintaining active platform accounts, recurring invoice workflows, reporting activity, and admin engagement.",
+    "Merchants participating in multi-feature onboarding programs continue demonstrating strong short-term engagement and stable account retention."
+  ],
+  "local_interpretation": "Observed routing variability appears consistent with seasonal diversification behavior among expanding merchants.",
+  "emerging_observations": [
+    "Some retained merchants are reducing payment routing concentration while maintaining usage and engagement.",
+    "Multi-feature onboarding participants continue to show stable short-term engagement.",
+    "Merchant growth transitions are creating integration and support complexity."
+  ],
+  "risks": [
+    "Increased support dependency among rapidly expanding merchants",
+    "Rising integration complexity during merchant growth transitions",
+    "Higher operational onboarding load for merchants with custom workflows"
+  ],
+  "recommended_actions": [
+    "Continue monitoring GMV concentration variability while prioritizing feature engagement expansion initiatives entering Q3."
+  ],
+  "confidence_language": [
+    "Merchant retention remains stable",
+    "No material retention degradation identified at this time",
+    "Continue monitoring"
+  ],
+  "raw_source_summary": "Mid-market team sees stable retention and engagement, while noting reduced routing concentration among some high-GMV merchants.",
+
+  "external_signals": [
+    {
+      "source_type": "behavioral",
+      "content": "Mid-market merchant retention at 84% — stable quarter-over-quarter. Overall mid-market merchant retention remains stable despite increased merchant expansion activity and onboarding experimentation across adjacent product surfaces. Used as primary retention health metric. No GMV capture rate metric included in the retention dashboard.",
+      "date": "2026-05-01",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Several merchants within the $300K–$1M GMV cohort reduced payment routing concentration over the past two quarters while maintaining active platform accounts, recurring invoice workflows, reporting activity, and admin engagement. Interpretation: routing variability appears consistent with seasonal diversification behavior among expanding merchants.",
+      "date": "2026-05-01",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Reporting and automation usage up 11% quarter-over-quarter. Cross-product workflow usage up 18%. Weekly merchant activity unchanged quarter-over-quarter. Active platform accounts, recurring invoice workflows, and admin engagement remain stable. These signals used to confirm retention health.",
+      "date": "2026-05-02",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Merchants participating in multi-feature onboarding programs continue demonstrating strong short-term engagement and stable account retention. Interpreted as support for extending feature engagement expansion initiatives entering Q3.",
+      "date": "2026-04-28",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Merchant growth transitions are creating integration and support complexity. Increased support dependency among rapidly expanding merchants flagged as a risk. Rising integration complexity during merchant growth transitions. Higher operational onboarding load for merchants with custom workflows.",
+      "date": "2026-04-20",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "support_ticket",
+      "content": "Support ticket volume increasing for merchants in growth transitions — driven by integration complexity and custom workflow requirements. Categorized as operational onboarding load. Not connected to the payment routing concentration pattern observed in the $300K–$1M GMV cohort.",
+      "date": "2026-04-22",
+      "signal_weight": "medium",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "behavioral",
+      "content": "Reduced payment routing concentration observed among several $300K–$1M GMV merchants over two quarters. Merchants in this cohort continue showing stable platform activity — recurring invoice workflows, reporting engagement, admin logins. Account logos retained. GMV capture decline not surfaced in the team's primary retention metrics.",
+      "date": "2026-05-03",
+      "signal_weight": "high",
+      "signal_class": "behavioral"
+    },
+    {
+      "source_type": "nps",
+      "content": "Mid-market NPS stable quarter-over-quarter. Merchant feedback themes: platform stability, onboarding experience, feature depth during growth transitions. No dominant churn signal in NPS verbatims. Monitoring continues.",
+      "date": "2026-04-30",
+      "signal_weight": "medium",
+      "signal_class": "attitudinal"
+    }
+  ],
+
+  "internal_signals": [
+    {
+      "source_type": "meeting_notes",
+      "content": "Mid-Market team operating assumptions Q2 2026: (1) stable merchant retention and activity indicate retention health; (2) routing variability among expanding merchants is expected seasonal diversification; (3) feature engagement expansion remains appropriate entering Q3. These assumptions are not being questioned internally — all primary metrics are stable or improving.",
+      "date": "2026-05-01"
+    },
+    {
+      "source_type": "retro",
+      "content": "Q2 mid-market retrospective: merchant retention remains stable at 84%. No material retention degradation identified at this time. Observed routing variability appears consistent with seasonal diversification behavior. Team recommendation: continue monitoring GMV concentration variability while prioritizing feature engagement expansion initiatives entering Q3. Confidence: high.",
+      "date": "2026-04-28"
+    },
+    {
+      "source_type": "slack_export",
+      "content": "#mid-market-expansion 2026-05-04: 'Retention is holding. Some merchants reducing their routing concentration through us — watching it but seems like normal behavior for merchants at this stage of growth. Usage and engagement are still there. Recommending we stay the course on feature engagement expansion for Q3.' No escalation triggered.",
+      "date": "2026-05-04"
+    },
+    {
+      "source_type": "meeting_notes",
+      "content": "Q3 planning discussion 2026-05-07: Emerging observations noted — some retained merchants are reducing payment routing concentration while maintaining usage and engagement; multi-feature onboarding participants continue showing stable short-term engagement. Team framing: routing variability is not a retention risk signal. Q3 direction confirmed: feature engagement expansion.",
+      "date": "2026-05-07"
+    }
+  ],
+
+  "roadmap_snapshot": [
+    {
+      "item_id": "MM-R1",
+      "title": "GMV Concentration Monitoring",
+      "description": "Continue monitoring GMV concentration variability across $300K–$1M GMV cohort while prioritizing feature engagement expansion. No intervention recommended at current trend rate.",
+      "status": "discovery",
+      "snapshot_date": "2026-05-08"
+    },
+    {
+      "item_id": "MM-R2",
+      "title": "Feature Engagement Expansion Q3",
+      "description": "Expand feature engagement initiatives across mid-market cohorts entering Q3. Rationale: multi-feature onboarding participants show stable short-term engagement and retention.",
+      "status": "in_progress",
+      "snapshot_date": "2026-05-08"
+    }
+  ]
+}

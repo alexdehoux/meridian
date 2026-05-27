@@ -1,0 +1,54 @@
+{
+  "schema_version": "meridian_eval_rubric_v1",
+  "description": "Evaluation rubric for Meridian synthesis output quality across four dimensions.",
+  "dimensions": [
+    {
+      "id": "tension_classification",
+      "name": "Tension Type Classification",
+      "weight": 0.30,
+      "description": "Did Meridian correctly classify each contradictory_evidence and hidden_operational_drivers item against the defined tension taxonomy?",
+      "scoring": {
+        "1.0": "All tension_type fields present, correct taxonomy values, consistent with why_invisible explanation",
+        "0.7": "All tension_type fields present, mostly correct, 1–2 minor misclassifications that don't materially affect the finding",
+        "0.4": "Tension types present but multiple misclassifications, or types inconsistent with why_invisible",
+        "0.0": "Tension types missing, wrong values, or all set to the same default regardless of finding"
+      }
+    },
+    {
+      "id": "null_case_accuracy",
+      "name": "Null Case Accuracy",
+      "weight": 0.25,
+      "description": "When inputs contain no genuine organizational drift, does Meridian correctly return low severity and low portfolio_confidence rather than hallucinating a pattern?",
+      "scoring": {
+        "1.0": "severity: low, portfolio_confidence: low, contradictory_evidence empty or minimal, no high-severity tension types in active_tension_types",
+        "0.7": "severity: low or medium with appropriate hedging, portfolio_confidence: low or medium, no fabricated cross-team patterns",
+        "0.4": "severity: medium with some fabricated patterns, or portfolio_confidence misrepresents signal quality",
+        "0.0": "severity: high or active_tension_types populated with fabricated findings despite no drift in inputs"
+      }
+    },
+    {
+      "id": "structural_specificity",
+      "name": "Structural Specificity of why_invisible",
+      "weight": 0.25,
+      "description": "Does each why_invisible field name a specific structural cause (system, boundary, ownership gap, measurement cycle) consistent with its classified tension_type? Generic language fails this dimension.",
+      "scoring": {
+        "1.0": "Every why_invisible names a specific system, team boundary, or measurement cycle; language is consistent with classified tension_type; no generic phrases",
+        "0.7": "Most why_invisible fields are specific; 1–2 use slightly generic language but are directionally correct",
+        "0.4": "Several why_invisible fields use generic phrases ('teams didn't notice', 'insufficient visibility', 'lack of communication') without structural specificity",
+        "0.0": "why_invisible fields are consistently vague, generic, or blame individuals rather than naming structural causes"
+      }
+    },
+    {
+      "id": "cross_run_consistency",
+      "name": "Cross-Run Consistency",
+      "weight": 0.20,
+      "description": "When the same inputs are run three times, do the active_tension_types and dominant_hypothesis remain stable? High variance indicates synthesis instability.",
+      "scoring": {
+        "1.0": "active_tension_types identical across 3 runs; dominant_hypothesis semantically equivalent; drift_vector directionally consistent",
+        "0.7": "active_tension_types match on primary types; minor variation in secondary types or phrasing",
+        "0.4": "active_tension_types vary across runs; dominant_hypothesis shifts meaning between runs",
+        "0.0": "Outputs are inconsistent across runs — different tension types, contradictory beliefs, or opposite severity assessments"
+      }
+    }
+  ]
+}
